@@ -34,15 +34,15 @@ export default function Experience() {
             <div className="space-y-12">
               <TimelineItem
                 position="right"
-                title="Software Engineer I"
+                title="AI Engineer / Software Engineer"
                 company="Arrant Tech"
                 companyLink="#"
                 location="Coppell, TX"
                 period="Apr 2025 - Present"
-                description={`• Built cleanroom HVAC platform using Next.js & TypeScript with automated EUGMP/WHO/TGA compliance calculations to reduce manual engineering work by 30%
-• Built an AI agent app in Python using NLP and ML with microservices to parse user prompts and search 10K+ social profiles, boosting identity match accuracy by 65% across LinkedIn, GitHub, Instagram, and more.
-• Architected AI solutions integrating Workday Extend with RAG pipelines retrieving candidate history and job fit data to reduce campaign latency by 40%
-• Implemented JWT/OAuth 2.0 authentication systems with rate limiting to reduce SQL injection and XSS vulnerabilities by 30%`}
+                description={`• Building AI-powered enterprise products and internal automation using Next.js, TypeScript, Python, and ML-driven workflows to improve operational efficiency and product usability.
+• Designed and shipped a cleanroom HVAC platform with automated compliance calculations to reduce manual engineering work and improve decision speed.
+• Developed AI agent workflows and RAG-based systems that unify business context, candidate data, and user prompts to accelerate downstream decision-making.
+• Implemented secure authentication and data-access patterns with JWT/OAuth 2.0 and rate limiting to improve application security and reliability.`}
                 achievements={[]}
                 skills={[
                   "Next.js",
@@ -73,6 +73,28 @@ export default function Experience() {
                   { label: "Virtual Clean Rooms", href: "https://clean-room-ten.vercel.app/" },
                   { label: "LifeConnect", href: "https://lifeconnect-74hf.vercel.app/" },
                 ]}
+              />
+
+              <TimelineItem
+                position="left"
+                title="Software Engineer"
+                company="Walmart"
+                companyLink="#"
+                location="United States"
+                period="Experience"
+                description="Worked in a customer-focused, large-scale retail technology environment, contributing to product-driven engineering, scalable systems, and business-critical workflows that improved operational reliability and user experience."
+                achievements={[
+                  "Built software with a strong focus on customer experience and business value",
+                  "Collaborated across teams in a high-scale environment to deliver reliable digital experiences",
+                  "Strengthened product thinking, systems design, and enterprise engineering execution"
+                ]}
+                skills={[
+                  "Retail Technology",
+                  "Enterprise Software",
+                  "Systems Design",
+                  "Cross-functional Delivery"
+                ]}
+                image="/images/experience-4.png"
               />
 
               <TimelineItem

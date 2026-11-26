@@ -24,16 +24,16 @@ export const metadata = {
     template: "%s | Swetha Reddy Ganta",
   },
   description:
-    "Portfolio website for Swetha Reddy Ganta, AI Engineer specializing in machine learning, deep learning, NLP, and computer vision.",
+    "Portfolio of Swetha Reddy Ganta, an AI Engineer building machine learning, agentic AI, and enterprise software products that turn research into real-world impact.",
   metadataBase: new URL("https://srg-portfolio.vercel.app"),
   openGraph: {
     title: "Swetha Reddy Ganta | AI Engineer",
     description:
-      "AI Engineer specializing in machine learning, deep learning, NLP, and computer vision.",
+      "AI Engineer building agentic AI systems, NLP products, and enterprise software with measurable business impact.",
     url: "/",
     siteName: "Swetha Reddy Ganta",
     images: [
-      { url: "/images/profile.jpeg", width: 1200, height: 630, alt: "Swetha Reddy Ganta" },
+      { url: "/images/profile.png", width: 1200, height: 630, alt: "Swetha Reddy Ganta" },
     ],
     locale: "en_US",
     type: "website",
@@ -42,13 +42,12 @@ export const metadata = {
     card: "summary_large_image",
     title: "Swetha Reddy Ganta | AI Engineer",
     description:
-      "AI Engineer specializing in machine learning, deep learning, NLP, and computer vision.",
-    images: ["/images/profile.jpeg"],
+      "AI Engineer building agentic AI systems, NLP products, and enterprise software with measurable business impact.",
+    images: ["/images/profile.png"],
   },
   alternates: {
     canonical: "/",
   },
-  generator: 'v0.dev'
 }
 
 export default function RootLayout({
