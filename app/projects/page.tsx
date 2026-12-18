@@ -35,6 +35,24 @@ export default function Projects() {
             <h2 className="text-2xl font-medium mb-8">Projects</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               <ProjectCard
+                title="PR Council: multi-agent code review as an MCP server"
+                subtitle="Five specialist reviewers read a pull request in parallel; a lead reviewer verifies every finding against the repository."
+                description="Security, correctness, performance, test and maintainability specialists review a PR in parallel with read-only repository tools; a lead reviewer merges, verifies each claim against the code and writes the review with a verdict. Web app with a live council board, remote MCP server for Claude Code and Cursor, eval harness against a single-agent baseline, nonce-based CSP, rate limiting and audit logging."
+                image="/images/pr-council.png"
+                tags={["Multi-agent", "MCP", "Claude API", "Next.js", "TypeScript", "Evaluation"]}
+                year="2026"
+                githubLink="https://github.com/swethareddyganta/pr-council"
+              />
+              <ProjectCard
+                title="Dossier: multi-agent research with claim-level citation audit"
+                subtitle="A planner, parallel researchers with web search, auditors that re-check every claim against its source, and a writer."
+                description="A planner splits a question into independent briefs. Researchers work them in parallel with server-side web search; every claim carries a verbatim quote and URL. One auditor per source re-opens the page and grades each claim, and the writer composes the report from verified claims only with validated citations. Live streaming investigation, research and audit_claim tools over MCP, LLM-as-judge evals."
+                image="/images/dossier.png"
+                tags={["Multi-agent", "MCP", "Web search", "Claude API", "Next.js", "Evaluation"]}
+                year="2026"
+                githubLink="https://github.com/swethareddyganta/dossier"
+              />
+              <ProjectCard
                 title="PlanLingo : AI-powered productivity platform"
                 subtitle="Duolingo taught you to speak languages. PlanLingo teaches you to speak productivity."
                 description="Transforms vague daily intentions into optimized schedules with reminders, rich visualizations, and weekly reports."

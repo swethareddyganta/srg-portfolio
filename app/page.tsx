@@ -460,6 +460,22 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <ProjectCard
+              title="PR Council: multi-agent code review as an MCP server"
+              subtitle="Five specialist reviewers read a pull request in parallel; a lead reviewer verifies every finding against the repository."
+              description="Parallel specialist reviewers with read-only repository tools, a verifying lead reviewer, a live council board, a remote MCP server for coding agents, and an eval harness against a single-agent baseline."
+              image="/images/pr-council.png"
+              tags={["Multi-agent", "MCP", "Claude API", "Next.js"]}
+              githubLink="https://github.com/swethareddyganta/pr-council"
+            />
+            <ProjectCard
+              title="Dossier: multi-agent research with claim-level citation audit"
+              subtitle="A planner, parallel researchers with web search, auditors that re-check every claim against its source, and a writer."
+              description="Every claim needs a verbatim quote and URL; auditors re-open each source and grade the claims; the writer only gets what survived. Live streaming investigation, MCP tools, LLM-as-judge evals."
+              image="/images/dossier.png"
+              tags={["Multi-agent", "MCP", "Web search", "Claude API"]}
+              githubLink="https://github.com/swethareddyganta/dossier"
+            />
+            <ProjectCard
               title="PlanLingo : AI-powered productivity platform"
               subtitle="Duolingo taught you to speak languages. PlanLingo teaches you to speak productivity."
               description="Transforms vague daily intentions into optimized schedules with reminders, rich visualizations, and weekly reports."
