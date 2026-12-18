@@ -464,16 +464,18 @@ export default function Home() {
               subtitle="Five specialist reviewers read a pull request in parallel; a lead reviewer verifies every finding against the repository."
               description="Parallel specialist reviewers with read-only repository tools, a verifying lead reviewer, a live council board, a remote MCP server for coding agents, and an eval harness against a single-agent baseline."
               image="/images/pr-council.png"
-              tags={["Multi-agent", "MCP", "Claude API", "Next.js"]}
+              tags={["Multi-agent", "MCP", "Groq", "Next.js"]}
               githubLink="https://github.com/swethareddyganta/pr-council"
+              appLink="https://pr-council.vercel.app"
             />
             <ProjectCard
               title="Dossier: multi-agent research with claim-level citation audit"
               subtitle="A planner, parallel researchers with web search, auditors that re-check every claim against its source, and a writer."
               description="Every claim needs a verbatim quote and URL; auditors re-open each source and grade the claims; the writer only gets what survived. Live streaming investigation, MCP tools, LLM-as-judge evals."
               image="/images/dossier.png"
-              tags={["Multi-agent", "MCP", "Web search", "Claude API"]}
+              tags={["Multi-agent", "MCP", "Web search", "Groq"]}
               githubLink="https://github.com/swethareddyganta/dossier"
+              appLink="https://dossier-research.vercel.app"
             />
             <ProjectCard
               title="PlanLingo : AI-powered productivity platform"

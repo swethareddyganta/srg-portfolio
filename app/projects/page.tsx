@@ -39,18 +39,20 @@ export default function Projects() {
                 subtitle="Five specialist reviewers read a pull request in parallel; a lead reviewer verifies every finding against the repository."
                 description="Security, correctness, performance, test and maintainability specialists review a PR in parallel with read-only repository tools; a lead reviewer merges, verifies each claim against the code and writes the review with a verdict. Web app with a live council board, remote MCP server for Claude Code and Cursor, eval harness against a single-agent baseline, nonce-based CSP, rate limiting and audit logging."
                 image="/images/pr-council.png"
-                tags={["Multi-agent", "MCP", "Claude API", "Next.js", "TypeScript", "Evaluation"]}
+                tags={["Multi-agent", "MCP", "Groq", "Next.js", "TypeScript", "Evaluation"]}
                 year="2026"
                 githubLink="https://github.com/swethareddyganta/pr-council"
+                appLink="https://pr-council.vercel.app"
               />
               <ProjectCard
                 title="Dossier: multi-agent research with claim-level citation audit"
                 subtitle="A planner, parallel researchers with web search, auditors that re-check every claim against its source, and a writer."
                 description="A planner splits a question into independent briefs. Researchers work them in parallel with server-side web search; every claim carries a verbatim quote and URL. One auditor per source re-opens the page and grades each claim, and the writer composes the report from verified claims only with validated citations. Live streaming investigation, research and audit_claim tools over MCP, LLM-as-judge evals."
                 image="/images/dossier.png"
-                tags={["Multi-agent", "MCP", "Web search", "Claude API", "Next.js", "Evaluation"]}
+                tags={["Multi-agent", "MCP", "Web search", "Groq", "Next.js", "Evaluation"]}
                 year="2026"
                 githubLink="https://github.com/swethareddyganta/dossier"
+                appLink="https://dossier-research.vercel.app"
               />
               <ProjectCard
                 title="PlanLingo : AI-powered productivity platform"
