@@ -25,7 +25,7 @@ export const metadata = {
   },
   description:
     "Portfolio website for Swetha Reddy Ganta, AI Engineer specializing in machine learning, deep learning, NLP, and computer vision.",
-  metadataBase: new URL("https://srg-portfolio.vercel.app"),
+  metadataBase: new URL("https://swethareddyganta.com"),
   openGraph: {
     title: "Swetha Reddy Ganta | AI Engineer",
     description:
