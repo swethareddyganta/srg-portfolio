@@ -23,6 +23,36 @@ type ProjectCardData = {
 
 const projectCards: ProjectCardData[] = [
   {
+    id: "pr-council",
+    country: "MCP",
+    city: "PR Council",
+    title: "PR Council: multi-agent code review as an MCP server",
+    subtitle: "Five specialist reviewers read a pull request in parallel; a lead reviewer verifies every finding against the repository.",
+    description:
+      "Security, correctness, performance, test and maintainability specialists review a pull request in parallel with read-only repository tools; a lead reviewer merges overlapping findings, re-reads the code behind each claim, dismisses false positives with a written reason and writes the review with a verdict. Shipped as a web app with a live council board and as a remote MCP server for Claude Code and Cursor, with an eval harness that scores the council against a single-agent baseline on planted defects, a nonce-based CSP, rate limiting and audit logging.",
+    image: "/images/pr-council.png",
+    tags: ["Multi-agent", "MCP", "Groq", "Next.js", "TypeScript", "Evaluation"],
+    year: "2026",
+    githubLink: "https://github.com/swethareddyganta/pr-council",
+    appLink: "https://pr-council.vercel.app",
+    accent: "#d6935a",
+  },
+  {
+    id: "dossier",
+    country: "MCP",
+    city: "Dossier",
+    title: "Dossier: multi-agent research with claim-level citation audit",
+    subtitle: "A planner, parallel researchers with web search, auditors that re-check every claim against its source, and a writer.",
+    description:
+      "A planner splits a question into independent briefs with objectives, source guidance and boundaries. Researchers work them in parallel with server-side web search and fetch; every claim must carry a verbatim quote and URL. One auditor per source re-opens the page and grades each claim as supported, partial, unsupported or contradicted, and the writer composes the report from verified claims only with validated numbered citations. Streams the whole investigation live, exposes research and audit_claim tools over MCP, and ships with an LLM-as-judge eval harness.",
+    image: "/images/dossier.png",
+    tags: ["Multi-agent", "MCP", "Web search", "Groq", "Next.js", "Evaluation"],
+    year: "2026",
+    githubLink: "https://github.com/swethareddyganta/dossier",
+    appLink: "https://dossier-research.vercel.app",
+    accent: "#c9a66b",
+  },
+  {
     id: "planlingo",
     country: "USA",
     city: "PlanLingo",
@@ -35,7 +65,7 @@ const projectCards: ProjectCardData[] = [
     year: "2025",
     githubLink: "https://github.com/swethareddyganta/PlanLingo",
     appLink: "https://planlingo.swethareddyganta.com",
-    accent: "#f5c76d",
+    accent: "#d6935a",
   },
   {
     id: "llm-redhat-toolkit",
@@ -49,7 +79,7 @@ const projectCards: ProjectCardData[] = [
     tags: ["Large Language Models", "LangChain", "Streamlit", "Docker", "Model Inference", "RAG"],
     year: "2024",
     githubLink: "https://github.com/swethareddyganta/LLM_Redhat_Toolkit",
-    accent: "#a7d8ff",
+    accent: "#c9a66b",
   },
   {
     id: "intelli-chat",
@@ -63,7 +93,7 @@ const projectCards: ProjectCardData[] = [
     tags: ["NLP", "LLMs", "OpenAI API"],
     year: "2023",
     githubLink: "https://github.com/swethareddyganta/intelli-chat",
-    accent: "#a7f3d0",
+    accent: "#b5753f",
   },
   {
     id: "translation-system",
@@ -77,7 +107,7 @@ const projectCards: ProjectCardData[] = [
     tags: ["Seq2Seq", "LSTM", "Attention Mechanism"],
     year: "2022",
     githubLink: "https://github.com/swethareddyganta/Language-Translation",
-    accent: "#c4b5fd",
+    accent: "#8a5846",
   },
   {
     id: "tokenization-challenges",
@@ -92,7 +122,7 @@ const projectCards: ProjectCardData[] = [
     year: "2023",
     githubLink: "https://github.com/swethareddyganta/teluguGPT",
     paperLink: "http://proceeding.conferenceworld.in/ICIIRS-2023/10.pdf",
-    accent: "#f9a8d4",
+    accent: "#c48c78",
   },
   {
     id: "meme-persuasion-detection",
@@ -106,7 +136,7 @@ const projectCards: ProjectCardData[] = [
     tags: ["Multimodal ML", "Computer Vision", "NLP"],
     year: "2023",
     githubLink: "https://github.com/swethareddyganta/MemePersuasionDetection",
-    accent: "#7dd3fc",
+    accent: "#a8724a",
   },
   {
     id: "tokenization-research",
@@ -121,7 +151,7 @@ const projectCards: ProjectCardData[] = [
     year: "2023",
     githubLink: "https://github.com/swethareddyganta/teluguGPT",
     paperLink: "http://proceeding.conferenceworld.in/ICIIRS-2023/10.pdf",
-    accent: "#f9a8d4",
+    accent: "#c48c78",
   },
   {
     id: "automobile-fraud-detection-research",
@@ -136,7 +166,7 @@ const projectCards: ProjectCardData[] = [
     year: "2023",
     githubLink: "#",
     paperLink: "http://proceeding.conferenceworld.in/ICIIRS-2023/13.pdf",
-    accent: "#a7f3d0",
+    accent: "#b5753f",
   },
   {
     id: "image-augmentation-research",
@@ -151,9 +181,35 @@ const projectCards: ProjectCardData[] = [
     year: "2021",
     githubLink: "#",
     paperLink: "https://ieeexplore.ieee.org/abstract/document/9633781",
-    accent: "#a7d8ff",
+    accent: "#c9a66b",
   },
 ]
+
+const hasLink = (href?: string): href is string => Boolean(href && href !== "#")
+
+/** PGN-style "Result" tag: what became of the project. */
+function resultOf(project: ProjectCardData) {
+  if (hasLink(project.appLink)) return "Shipped"
+  if (hasLink(project.paperLink)) return "Published"
+  return "Built"
+}
+
+/** Renders one PGN header tag, e.g. [Event "PlanLingo"]. Brackets/quotes are decorative. */
+function PgnTag({ name, value, valueClassName = "text-white" }: { name: string; value: string; valueClassName?: string }) {
+  return (
+    <div className="flex gap-3">
+      <dt className="w-[8ch] shrink-0 text-gray-500">
+        <span aria-hidden>[</span>
+        {name}
+      </dt>
+      <dd className={`min-w-0 break-words ${valueClassName}`}>
+        <span aria-hidden className="text-gray-500">&quot;</span>
+        {value}
+        <span aria-hidden className="text-gray-500">&quot;]</span>
+      </dd>
+    </div>
+  )
+}
 
 export default function IconicProjectCarousel() {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -214,11 +270,11 @@ export default function IconicProjectCarousel() {
   }
 
   return (
-    <section id="projects" className="section border-t border-gray-800 bg-[#0b1020]">
+    <section id="projects" className="section border-t border-gray-800">
       <div className="container-xl">
         <div className="mb-8 text-center">
-          <div className="mb-3 text-[10px] font-medium uppercase tracking-[0.38em] text-violet-300/80">
-            GRAND WONDERS
+          <div className="mb-3 font-mono text-[11px] font-medium uppercase tracking-[0.3em] text-violet-300/80">
+            Game records
           </div>
           <h2 className="font-serif text-3xl text-white md:text-5xl">Iconic Projects</h2>
         </div>
@@ -231,8 +287,6 @@ export default function IconicProjectCarousel() {
           onPointerLeave={handlePointerUp}
           style={{ perspective: "1200px" }}
         >
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(20,27,47,0.4),rgba(9,12,19,0.95)_62%)]" />
-
           <div className="absolute inset-0 flex items-center justify-center">
             <div
               className="relative h-[480px] w-[760px]"
@@ -251,7 +305,7 @@ export default function IconicProjectCarousel() {
                   }}
                 >
                   <div
-                    className="group relative h-[440px] w-[290px] overflow-hidden rounded-[18px] border border-white/15 bg-slate-950/80 shadow-[0_24px_50px_rgba(0,0,0,0.48)]"
+                    className="group relative h-[440px] w-[290px] overflow-hidden rounded-[18px] border border-white/15 bg-card shadow-[0_24px_50px_rgba(0,0,0,0.48)]"
                     style={{
                       boxShadow: project.isActive ? `0 0 30px ${project.accent}55` : "0 24px 50px rgba(0,0,0,0.48)",
                     }}
@@ -265,7 +319,7 @@ export default function IconicProjectCarousel() {
                     </div>
 
                     <div className="absolute inset-x-4 top-12 bottom-20 rounded-[22px] border border-white/10 bg-black/20 p-3">
-                      <div className="relative h-full overflow-hidden rounded-[16px] border border-white/10 bg-slate-950/80">
+                      <div className="relative h-full overflow-hidden rounded-[16px] border border-white/10 bg-card">
                         <Image
                           src={project.image}
                           alt={project.city}
@@ -278,7 +332,9 @@ export default function IconicProjectCarousel() {
                     </div>
 
                     <div className="absolute inset-x-4 bottom-4 top-[calc(100%-140px)] border-t border-white/10 pt-4">
-                      <div className="text-[11px] uppercase tracking-[0.22em] text-gray-400">{project.year}</div>
+                      <div className="font-mono text-[11px] text-gray-400">
+                        [Date &quot;{project.year}&quot;] <span className="text-purple-300">{resultOf(project)}</span>
+                      </div>
                       <div className="mt-2 text-2xl font-medium tracking-[-0.05em] text-white">{project.city}</div>
                       <div className="mt-2 text-[11px] text-gray-400">{project.subtitle}</div>
                     </div>
@@ -310,26 +366,26 @@ export default function IconicProjectCarousel() {
         </div>
 
         <div className="mt-10 mx-auto max-w-4xl rounded-[24px] border border-white/8 bg-white/[0.02] p-5 sm:p-6">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <div className="text-[10px] uppercase tracking-[0.28em] text-violet-300/80">Featured project</div>
-              <h3 className="mt-2 text-2xl font-medium text-white">{activeProject.title}</h3>
-              <p className="mt-2 text-sm text-gray-300">{activeProject.subtitle}</p>
-            </div>
+          <div className="font-mono text-[11px] uppercase tracking-[0.28em] text-violet-300/80">Featured game</div>
+          <h3 className="sr-only">{activeProject.title}</h3>
 
-            <div className="flex flex-wrap gap-2">
-              {activeProject.tags.map((tag) => (
-                <span key={tag} className="rounded-full border border-white/10 bg-black/35 px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-gray-300">
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
+          <dl className="mt-4 space-y-1 font-mono text-[12px] leading-6 sm:text-[13px]">
+            <PgnTag name="Event" value={activeProject.title} />
+            <PgnTag name="Opening" value={activeProject.subtitle} valueClassName="text-gray-300" />
+            <PgnTag name="Date" value={activeProject.year} valueClassName="text-gray-300" />
+            <PgnTag name="Stack" value={activeProject.tags.join(", ")} valueClassName="text-gray-300" />
+            <PgnTag name="Result" value={resultOf(activeProject)} valueClassName="text-purple-300" />
+          </dl>
 
-          <p className="mt-5 text-sm leading-7 text-gray-400">{activeProject.description}</p>
+          {/* PGN comments live in braces - the description is the annotation */}
+          <p className="mt-5 text-sm leading-7 text-gray-400">
+            <span aria-hidden className="font-mono text-gray-500">{"{ "}</span>
+            {activeProject.description}
+            <span aria-hidden className="font-mono text-gray-500">{" }"}</span>
+          </p>
 
           <div className="mt-6 flex flex-wrap gap-4">
-            {activeProject.githubLink && (
+            {hasLink(activeProject.githubLink) && (
               <Link
                 href={activeProject.githubLink}
                 target="_blank"
@@ -339,7 +395,7 @@ export default function IconicProjectCarousel() {
                 GitHub
               </Link>
             )}
-            {activeProject.appLink && (
+            {hasLink(activeProject.appLink) && (
               <Link
                 href={activeProject.appLink}
                 target="_blank"
@@ -349,7 +405,7 @@ export default function IconicProjectCarousel() {
                 App
               </Link>
             )}
-            {activeProject.paperLink && (
+            {hasLink(activeProject.paperLink) && (
               <Link
                 href={activeProject.paperLink}
                 target="_blank"

@@ -5,8 +5,7 @@ import IconicProjectCarousel from "@/components/iconic-project-carousel"
 import type { TimelineItem } from "@/components/roadmap-timeline"
 import InteractiveRoadmap from "@/components/interactive-roadmap"
 import EducationCard from "@/components/education-card"
-import { KineticDesignLoop } from "@/components/kinetic-design-loop"
-import { CardShuffle } from "@/components/card-shuffle"
+import { HelloLoop } from "@/components/hello-loop"
 
 import type { ReactNode } from "react"
 
@@ -55,7 +54,7 @@ function SocialOrb({ href, label, icon, angleDeg, baseRadiusRem = 12 }: SocialOr
       }}
     >
       <span className="inline-flex items-center gap-0 px-0 h-11 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-lg transition-all duration-300 ease-out text-white/90 hover:text-white hover:bg-white/20 group-hover:px-4 group-hover:gap-2">
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-purple-500/40 to-blue-500/40 shadow-[0_0_20px_rgba(147,51,234,0.35)] border border-white/20">
+        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-purple-500/40 to-blue-500/40 shadow-[0_0_20px_rgba(181,117,63,0.35)] border border-white/20">
           {icon}
         </span>
         <span className="w-0 overflow-hidden whitespace-nowrap text-sm font-medium transition-all duration-300 ease-out group-hover:w-40">
@@ -176,9 +175,9 @@ function SkillCard({ category, skills }: SkillCardProps) {
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black text-white neon-scope">
+    <main className="min-h-screen text-white neon-scope">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex flex-col justify-center grid-pattern pb-16 md:pb-20">
+      <section className="relative min-h-screen flex flex-col justify-center pb-16 md:pb-20">
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute w-[800px] h-[800px] rounded-full bg-purple-600/10 blur-[120px] top-[10%] left-[50%] transform -translate-x-1/2"></div>
           <div className="absolute w-[600px] h-[600px] rounded-full bg-blue-600/10 blur-[100px] top-[40%] left-[30%]"></div>
@@ -190,11 +189,14 @@ export default function Home() {
                 AI engineer • research builder
               </span>
               <h1 className="headline mt-6 mb-4">
-                <span className="block text-3xl md:text-4xl lg:text-5xl font-medium text-white/90">Hello, I&apos;m</span>
+                <span className="block text-3xl md:text-4xl lg:text-5xl font-medium text-white/90">
+                  <HelloLoop />
+                </span>
+                <span className="block text-3xl md:text-4xl lg:text-5xl font-medium text-white/90">I&apos;m</span>
                 <span className="gradient-text block mt-2">Swetha Reddy Ganta</span>
               </h1>
               <p className="subheadline mb-6 md:mb-8 max-w-xl">
-                I build AI systems, agentic workflows, and enterprise software that turn research into product impact — from NLP and ML pipelines to production-ready decision tools.
+                I build AI systems, agentic workflows, and enterprise software that turn research into product impact - from NLP and ML pipelines to production-ready decision tools.
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <Link href="/projects" className="button-primary inline-flex items-center gap-2">
@@ -224,7 +226,7 @@ export default function Home() {
             <div className="relative lg:justify-self-center">
               <div className="pointer-events-none absolute -inset-10 bg-gradient-to-br from-purple-500/25 via-fuchsia-500/20 to-blue-500/25 blur-3xl rounded-full"></div>
               <div className="relative mx-auto w-56 h-56 sm:w-64 sm:h-64 lg:w-80 lg:h-80">
-                <div className="absolute inset-0 rounded-full overflow-hidden border border-white/10 shadow-[0_0_40px_rgba(168,85,247,0.25)]">
+                <div className="absolute inset-0 rounded-full overflow-hidden border border-white/10 shadow-[0_0_40px_rgba(181,117,63,0.25)]">
                   <Image
                     src="/images/profile.png"
                     alt="Portrait of Swetha Reddy Ganta"
@@ -282,10 +284,7 @@ export default function Home() {
         </div>
       </section>
 
-      <KineticDesignLoop />
-      <CardShuffle />
-
-      <section className="section bg-black border-t border-gray-800">
+      <section className="section border-t border-gray-800">
         <div className="container-xl">
           <div className="text-center mb-12">
             <div className="inline-block text-sm font-medium text-purple-400 mb-4 px-3 py-1 bg-purple-400/10 rounded-full">
@@ -437,7 +436,7 @@ export default function Home() {
       
 
       {/* Experience Section */}
-      <section id="experience" className="section bg-black border-t border-gray-800">
+      <section id="experience" className="section border-t border-gray-800">
         <div className="container-xl">
           <div className="text-center mb-16">
             <div className="inline-block text-sm font-medium text-purple-400 mb-4 px-3 py-1 bg-purple-400/10 rounded-full">
@@ -520,7 +519,7 @@ export default function Home() {
       
 
       {/* Education Section */}
-      <section id="education" className="section bg-black border-t border-gray-800">
+      <section id="education" className="section border-t border-gray-800">
         <div className="container-xl">
           <div className="text-center mb-16">
             <div className="inline-block text-sm font-medium text-purple-400 mb-4 px-3 py-1 bg-purple-400/10 rounded-full">
@@ -553,7 +552,7 @@ export default function Home() {
       </section>
 
       {/* Skills Section */}
-      <section id="skills" className="section bg-black border-t border-gray-800">
+      <section id="skills" className="section border-t border-gray-800">
         <div className="container-xl">
           <div className="text-center mb-16">
             <div className="inline-block text-sm font-medium text-purple-400 mb-4 px-3 py-1 bg-purple-400/10 rounded-full">
@@ -600,7 +599,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 bg-black border-t border-gray-800">
+      <footer className="py-12 border-t border-gray-800">
         <div className="container-xl">
           <div className="flex flex-col items-center">
             <div className="mb-6">

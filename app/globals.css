@@ -4,51 +4,140 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 270 76% 53%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 270 76% 53%;
+    /* ===== Dark roast (default) ===== */
+    --background: 20 35% 10%;
+    --foreground: 36 55% 88%;
+    --card: 20 30% 13%;
+    --card-foreground: 36 55% 88%;
+    --popover: 20 30% 13%;
+    --popover-foreground: 36 55% 88%;
+    --primary: 28 62% 47%;
+    --primary-foreground: 36 55% 95%;
+    --secondary: 22 20% 22%;
+    --secondary-foreground: 36 55% 88%;
+    --muted: 22 20% 18%;
+    --muted-foreground: 32 30% 55%;
+    --accent: 30 35% 25%;
+    --accent-foreground: 36 55% 88%;
+    --destructive: 6 70% 45%;
+    --destructive-foreground: 36 55% 95%;
+    --border: 24 25% 22%;
+    --input: 24 25% 22%;
+    --ring: 28 62% 47%;
     --radius: 0.5rem;
-    /* Global neon intensity controls (can be overridden in scopes) */
+
+    /* Page background / foreground pivot (stands in for literal black/white) */
+    --black: 38 22 15;
+    --white: 240 221 194;
+
+    /* Muted-text shades: tuned per theme for legibility against the bg */
+    --gray-300: 214 195 170;
+    --gray-400: 184 160 130;
+    --gray-500: 150 125 98;
+
+    /* Fixed warm-neutral ramp: shared across both themes (borders / chips / surfaces) */
+    --gray-50: 250 243 232;
+    --gray-100: 240 228 208;
+    --gray-200: 222 204 176;
+    --gray-600: 120 98 76;
+    --gray-700: 94 74 56;
+    --gray-800: 70 52 38;
+    --gray-900: 48 34 24;
+    --gray-950: 32 20 13;
+
+    /* Accent text shades (coffee / latte / mocha / rosy-caramel), tuned per theme */
+    --purple-300: 224 168 110;
+    --purple-400: 205 139 76;
+    --blue-300: 232 198 140;
+    --blue-400: 214 170 102;
+    --violet-300: 196 140 120;
+    --violet-400: 168 104 84;
+    --fuchsia-300: 224 160 150;
+    --fuchsia-400: 204 128 112;
+
+    /* Fixed vivid accent mid-tones: shared across both themes (dots, solid borders, glows) */
+    --purple-50: 250 240 228;
+    --purple-100: 244 224 200;
+    --purple-200: 232 196 160;
+    --purple-500: 181 117 63;
+    --purple-600: 153 94 48;
+    --purple-700: 124 74 38;
+    --purple-800: 95 56 29;
+    --purple-900: 68 39 20;
+    --purple-950: 44 24 12;
+
+    --blue-50: 251 245 232;
+    --blue-100: 245 233 205;
+    --blue-200: 235 213 165;
+    --blue-500: 201 166 107;
+    --blue-600: 176 139 82;
+    --blue-700: 143 111 62;
+    --blue-800: 109 83 44;
+    --blue-900: 76 56 28;
+    --blue-950: 48 34 16;
+
+    --violet-50: 247 237 231;
+    --violet-100: 233 211 199;
+    --violet-200: 206 170 152;
+    --violet-500: 138 88 70;
+    --violet-600: 110 68 54;
+    --violet-700: 88 54 44;
+    --violet-800: 66 40 33;
+    --violet-900: 46 27 22;
+    --violet-950: 28 16 13;
+
+    --fuchsia-50: 248 237 233;
+    --fuchsia-100: 236 211 202;
+    --fuchsia-200: 214 170 156;
+    --fuchsia-500: 196 120 108;
+    --fuchsia-600: 168 96 86;
+    --fuchsia-700: 134 76 68;
+    --fuchsia-800: 100 56 50;
+    --fuchsia-900: 68 38 34;
+    --fuchsia-950: 40 22 20;
+
+    /* Global neon/glow intensity controls (can be overridden in scopes) */
     --neon-a: 0.2;
     --neon-b: 0.1;
   }
 
-  .dark {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 270 76% 53%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 12 6.5% 15.1%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 270 76% 53%;
+  .latte {
+    /* ===== Light latte ===== */
+    --background: 36 55% 92%;
+    --foreground: 20 45% 15%;
+    --card: 36 50% 95%;
+    --card-foreground: 20 45% 15%;
+    --popover: 36 50% 95%;
+    --popover-foreground: 20 45% 15%;
+    --primary: 28 55% 38%;
+    --primary-foreground: 36 55% 97%;
+    --secondary: 34 35% 85%;
+    --secondary-foreground: 20 45% 15%;
+    --muted: 34 35% 85%;
+    --muted-foreground: 25 30% 38%;
+    --accent: 30 40% 80%;
+    --accent-foreground: 20 45% 15%;
+    --destructive: 6 65% 42%;
+    --destructive-foreground: 36 55% 97%;
+    --border: 30 30% 78%;
+    --input: 30 30% 78%;
+    --ring: 28 55% 38%;
+
+    --black: 247 234 212;
+    --white: 58 36 22;
+
+    --gray-300: 168 140 112;
+    --gray-400: 120 90 64;
+    --gray-500: 90 64 44;
+
+    --purple-300: 168 104 48;
+    --purple-400: 140 82 34;
+    --blue-300: 150 110 54;
+    --blue-400: 122 88 40;
+    --violet-300: 120 70 56;
+    --violet-400: 96 54 42;
+    --fuchsia-300: 150 84 72;
+    --fuchsia-400: 120 62 52;
   }
 }
 
@@ -57,7 +146,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-sans;
+    @apply text-foreground font-sans antialiased;
   }
 
   h1,
@@ -82,7 +171,7 @@
   }
 }
 
-/* Site-wide neon glow for headings */
+/* Site-wide warm glow for headings */
 @layer base {
   h1,
   h2,
@@ -91,9 +180,9 @@
   h5,
   h6 {
     text-shadow:
-      0 0 0.04rem rgba(255, 255, 255, 0.06),
-      0 0 1rem rgba(168, 85, 247, var(--neon-a)),
-      0 0 2rem rgba(59, 130, 246, var(--neon-b));
+      0 0 0.04rem rgb(var(--white) / 0.06),
+      0 0 1rem rgb(var(--purple-500) / var(--neon-a)),
+      0 0 2rem rgb(var(--blue-500) / var(--neon-b));
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -109,26 +198,22 @@
 }
 
 @layer components {
-  /* Neon glow scope for homepage - headers only, softer but blurrier */
+  /* Warm glow scope for homepage - headers only, softer but blurrier */
   .neon-scope {
-    --neon-a: 0.16; /* primary glow alpha (reduced) */
-    --neon-b: 0.08; /* secondary glow alpha (reduced) */
+    --neon-a: 0.16;
+    --neon-b: 0.08;
   }
-  /* Apply neon to all non-paragraph text */
   .neon-scope :where(h1,h2,h3,h4,h5,h6,li,dt,dd,th,td,caption,figcaption,small,strong,em,code,kbd,mark,label,a,button,.button-primary,.button-secondary,.badge,.tag,.pill,.headline,.gradient-text) {
     text-shadow:
-      0 0 0.04rem rgba(255,255,255,0.06),
-      0 0 1rem rgba(168,85,247,var(--neon-a)),
-      0 0 2rem rgba(59,130,246,var(--neon-b));
+      0 0 0.04rem rgb(var(--white) / 0.06),
+      0 0 1rem rgb(var(--purple-500) / var(--neon-a)),
+      0 0 2rem rgb(var(--blue-500) / var(--neon-b));
   }
-  /* Ensure paragraphs and their descendants have no neon */
   .neon-scope p, .neon-scope p * { text-shadow: none !important; }
   .neon-scope .no-neon, .neon-scope .no-neon * {
     text-shadow: none !important;
     box-shadow: none !important;
   }
-
-  /* No box-glow on containers by default */
 
   @keyframes neonPulse {
     0%, 100% { --neon-a: 0.14; --neon-b: 0.06; }
@@ -139,6 +224,7 @@
     .neon-scope :where(h1,h2,h3,h4,h5,h6,li,dt,dd,th,td,caption,figcaption,small,strong,em,code,kbd,mark,label,a,button,.button-primary,.button-secondary,.badge,.tag,.pill,.headline,.gradient-text) { animation: neonPulse 3.2s ease-in-out infinite; }
     .neon-scope p, .neon-scope p * { animation: none !important; }
   }
+
   /* Scroll reveal base styles */
   .reveal {
     opacity: 0;
@@ -180,10 +266,31 @@
     @apply bg-card border border-gray-800 rounded-xl overflow-hidden transition-transform duration-300 ease-out;
   }
 
-  .grid-pattern {
-    background-size: 40px 40px;
-    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  /* Faint 8x8-style chessboard: alternating espresso / crema squares (theme-aware via --white) */
+  .board-pattern {
+    background-size: 96px 96px;
+    background-image: conic-gradient(
+      rgb(var(--white) / 0.025) 0 25%,
+      transparent 0 50%,
+      rgb(var(--white) / 0.025) 0 75%,
+      transparent 0
+    );
+  }
+
+  /* Scroll-progress coffee cup */
+  @keyframes cup-wave {
+    from { transform: translateX(0); }
+    to { transform: translateX(-32px); }
+  }
+  @keyframes cup-steam {
+    0% { transform: translateY(2px); opacity: 0; }
+    40% { opacity: 0.7; }
+    100% { transform: translateY(-6px); opacity: 0; }
+  }
+  .cup-wave { animation: cup-wave 2.4s linear infinite; }
+  .cup-steam { animation: cup-steam 2.2s ease-out infinite; }
+  @media (prefers-reduced-motion: reduce) {
+    .cup-wave, .cup-steam { animation: none; }
   }
 
   .gradient-text {
@@ -252,11 +359,10 @@
     position: relative;
     overflow: hidden;
     backdrop-filter: blur(6px);
-    border: 1px solid rgba(255,255,255,0.06);
-    background: radial-gradient(120px 120px at var(--mx,50%) var(--my,50%), rgba(255,255,255,0.06), transparent 60%),
-                conic-gradient(from var(--angle,0deg) at 50% 50%, rgba(168,85,247,0.10), rgba(59,130,246,0.10), rgba(168,85,247,0.10));
+    border: 1px solid rgb(var(--white) / 0.06);
+    background: radial-gradient(120px 120px at var(--mx,50%) var(--my,50%), rgb(var(--white) / 0.06), transparent 60%),
+                conic-gradient(from var(--angle,0deg) at 50% 50%, rgb(var(--purple-500) / 0.10), rgb(var(--blue-500) / 0.10), rgb(var(--purple-500) / 0.10));
     animation: liquid-rotate 14s linear infinite;
   }
   .liquid-card::after { display: none; }
 }
-

@@ -27,7 +27,7 @@ const values = [
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-black text-white pt-24">
+    <main className="min-h-screen text-white pt-24">
       <section className="section pt-8 pb-6">
         <div className="container-xl">
           <Link href="/" className="inline-flex items-center text-gray-400 hover:text-white transition-colors mb-10">
@@ -53,7 +53,7 @@ export default function AboutPage() {
 
             <div className="relative">
               <div className="absolute -inset-8 rounded-full bg-gradient-to-br from-purple-500/20 via-violet-500/20 to-blue-500/20 blur-3xl" />
-              <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 p-3 shadow-[0_0_40px_rgba(168,85,247,0.18)]">
+              <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 p-3 shadow-[0_0_40px_rgba(181,117,63,0.18)]">
                 <div className="relative h-[460px] overflow-hidden rounded-[1.5rem]">
                   <Image
                     src="/images/profile-about.jpeg"

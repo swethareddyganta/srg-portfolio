@@ -4,7 +4,7 @@ import IconicProjectCarousel from "@/components/iconic-project-carousel"
 
 export default function Projects() {
   return (
-    <main className="min-h-screen bg-black text-white pt-24">
+    <main className="min-h-screen text-white pt-24">
       {/* Header */}
       <section className="section pt-8 pb-6">
         <div className="container-xl">
@@ -44,7 +44,7 @@ export default function Projects() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 bg-black border-t border-gray-800">
+      <footer className="py-12 border-t border-gray-800">
         <div className="container-xl">
           <div className="flex flex-col items-center">
             <div className="mb-6">

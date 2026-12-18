@@ -1,10 +1,11 @@
 import type React from "react"
 import "./globals.css"
-import { Inter_Tight, DM_Serif_Display } from "next/font/google"
+import { Inter_Tight, DM_Serif_Display, JetBrains_Mono } from "next/font/google"
 import { cn } from "@/lib/utils"
 import { ThemeProvider } from "@/components/theme-provider"
 import Navbar from "@/components/navbar"
 import ScrollReveal from "@/components/scroll-reveal"
+import CoffeeCupProgress from "@/components/coffee-cup-progress"
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
@@ -16,6 +17,12 @@ const dmSerifDisplay = DM_Serif_Display({
   weight: ["400"],
   style: ["italic", "normal"],
   variable: "--font-serif",
+})
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
 })
 
 export const metadata = {
@@ -56,9 +63,19 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <body className={cn("min-h-screen bg-black grid-pattern font-sans antialiased", interTight.variable, dmSerifDisplay.variable)}>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} enableColorScheme={false} disableTransitionOnChange>
+    <html lang="en" className="roast" suppressHydrationWarning>
+      <body className={cn("min-h-screen font-sans antialiased", interTight.variable, dmSerifDisplay.variable, jetbrainsMono.variable)}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="roast"
+          themes={["roast", "latte"]}
+          enableSystem={false}
+          enableColorScheme={false}
+          disableTransitionOnChange
+        >
+          {/* Page backdrop: theme background + faint chessboard */}
+          <div aria-hidden className="fixed inset-0 -z-20 bg-black board-pattern" />
+          <CoffeeCupProgress />
           <ScrollReveal />
           <Navbar />
           {children}

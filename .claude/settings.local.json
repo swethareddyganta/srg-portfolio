@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la ~/.config 2>&1 || echo \"No .config directory\")",
+      "Read(//Users/swethareddyganta/.config/**)",
+      "Bash(ls -la ~/ | grep -E \"^d.*\\\\.config\")",
+      "Read(//Users/swethareddyganta/**)"
+    ]
+  }
+}

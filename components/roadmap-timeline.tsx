@@ -104,7 +104,7 @@ export function RoadmapTimeline({ items }: { items: TimelineItem[] }) {
             Journey
           </div>
           <h2 className="headline">My Journey in AI</h2>
-          <p className="subheadline mx-auto max-w-2xl">Education, experience, and projects—highlighting my path as an AI Engineer.</p>
+          <p className="subheadline mx-auto max-w-2xl">Education, experience, and projects - highlighting my path as an AI Engineer.</p>
         </div>
 
         {/* Full-bleed marquee (no filters) */}

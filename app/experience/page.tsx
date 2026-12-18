@@ -3,7 +3,7 @@ import { ArrowLeft, ExternalLink, Calendar, MapPin, Award } from "lucide-react"
 
 export default function Experience() {
   return (
-    <main className="min-h-screen bg-black text-white pt-24">
+    <main className="min-h-screen text-white pt-24">
       {/* Header */}
       <section className="section pt-12">
         <div className="container-xl">
@@ -224,7 +224,7 @@ export default function Experience() {
       {/* Academic Background section removed per request */}
 
       {/* Certifications */}
-      <section className="section bg-black border-t border-gray-800">
+      <section className="section border-t border-gray-800">
         <div className="container-xl">
           <div className="text-center mb-16">
             <div className="inline-block text-sm font-medium text-purple-400 mb-4 px-3 py-1 bg-purple-400/10 rounded-full">
@@ -294,7 +294,7 @@ export default function Experience() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 bg-black border-t border-gray-800">
+      <footer className="py-12 border-t border-gray-800">
         <div className="container-xl">
           <div className="flex flex-col items-center">
             <div className="mb-6">

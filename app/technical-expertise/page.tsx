@@ -165,7 +165,7 @@ const quickStack = [
 
 export default function TechnicalExpertisePage() {
   return (
-    <main className="min-h-screen bg-black text-white pt-24">
+    <main className="min-h-screen text-white pt-24">
       <section className="section pt-8 pb-10">
         <div className="container-xl">
           <Link
@@ -238,7 +238,7 @@ export default function TechnicalExpertisePage() {
         </div>
       </section>
 
-      <section className="section border-t border-gray-800 bg-black/80">
+      <section className="section border-t border-gray-800">
         <div className="container-xl">
           <div className="text-center">
             <div className="inline-block rounded-full border border-violet-500/40 bg-violet-500/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.22em] text-violet-300">
@@ -254,12 +254,12 @@ export default function TechnicalExpertisePage() {
               <p className="text-sm text-gray-400">LLM-powered experiences, agent workflows, and research-to-product transitions.</p>
             </div>
             <div className="rounded-2xl border border-gray-800 bg-white/[0.02] p-5">
-              <Code2 className="mb-4 h-6 w-6 text-cyan-300" />
+              <Code2 className="mb-4 h-6 w-6 text-orange-300" />
               <h3 className="mb-2 text-lg font-medium text-white">Full-stack Engineering</h3>
               <p className="text-sm text-gray-400">Frontend, backend, APIs, auth, and system design for scalable development.</p>
             </div>
             <div className="rounded-2xl border border-gray-800 bg-white/[0.02] p-5">
-              <Database className="mb-4 h-6 w-6 text-emerald-300" />
+              <Database className="mb-4 h-6 w-6 text-red-300" />
               <h3 className="mb-2 text-lg font-medium text-white">Data & Models</h3>
               <p className="text-sm text-gray-400">ML pipelines, evaluation, optimization, and data-rich decision systems.</p>
             </div>
