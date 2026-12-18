@@ -32,7 +32,7 @@ export const metadata = {
   },
   description:
     "Portfolio of Swetha Reddy Ganta, an AI Engineer building machine learning, agentic AI, and enterprise software products that turn research into real-world impact.",
-  metadataBase: new URL("https://srg-portfolio.vercel.app"),
+  metadataBase: new URL("https://swethareddyganta.com"),
   openGraph: {
     title: "Swetha Reddy Ganta | AI Engineer",
     description:
