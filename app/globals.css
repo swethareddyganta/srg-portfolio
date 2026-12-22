@@ -289,8 +289,11 @@
   }
   .cup-wave { animation: cup-wave 2.4s linear infinite; }
   .cup-steam { animation: cup-steam 2.2s ease-out infinite; }
+  /* Text caret on the hero laptop's screen */
+  @keyframes caret { to { opacity: 0; } }
+  .caret { animation: caret 1.1s steps(2, start) infinite; }
   @media (prefers-reduced-motion: reduce) {
-    .cup-wave, .cup-steam { animation: none; }
+    .cup-wave, .cup-steam, .caret { animation: none; }
   }
 
   .gradient-text {

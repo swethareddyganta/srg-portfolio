@@ -1,8 +1,9 @@
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight, Mail, MapPin } from "lucide-react"
+import { ArrowRight, Mail } from "lucide-react"
 import IconicProjectCarousel from "@/components/iconic-project-carousel"
 import { RESUME_HREF, SocialRow } from "@/components/social-dock"
+import { StillLifeFrame } from "@/components/hero-still-life"
 import type { TimelineItem } from "@/components/roadmap-timeline"
 import InteractiveRoadmap from "@/components/interactive-roadmap"
 import EducationCard from "@/components/education-card"
@@ -192,24 +193,21 @@ export default function Home() {
             </div>
             <div className="relative lg:justify-self-center">
               <div className="pointer-events-none absolute -inset-10 rounded-full bg-gradient-to-br from-purple-500/25 via-fuchsia-500/20 to-blue-500/25 blur-3xl"></div>
-              <figure className="relative mx-auto w-64 sm:w-72 lg:w-80">
+              {/* Portrait with the chess / laptop / coffee still life around it; compact on phones. */}
+              <StillLifeFrame className="mx-auto mt-10 w-52 sm:w-72 lg:w-80">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_0_40px_rgba(181,117,63,0.25)]">
                   <Image
                     src="/images/profile.jpg"
                     alt="Swetha Reddy Ganta smiling in Times Square, New York, at night"
                     fill
-                    sizes="(min-width: 1024px) 20rem, (min-width: 640px) 18rem, 16rem"
+                    sizes="(min-width: 1024px) 20rem, (min-width: 640px) 18rem, 13rem"
                     className="object-cover"
                     priority
                   />
                 </div>
-                <figcaption className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[11px] tracking-wide text-white/85 backdrop-blur-md">
-                  <MapPin className="h-3 w-3" aria-hidden />
-                  Times Square, NYC
-                </figcaption>
-              </figure>
+              </StillLifeFrame>
               {/* Below xl the fixed dock is hidden, so the same links sit here. */}
-              <SocialRow className="relative z-10 mt-8 xl:hidden" />
+              <SocialRow className="relative z-10 mt-10 xl:hidden" />
             </div>
           </div>
         </div>
