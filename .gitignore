@@ -27,3 +27,4 @@ yarn-error.log*
 next-env.d.ts
 # local Claude Code permissions
 .claude/settings.local.json
+.DS_Store
