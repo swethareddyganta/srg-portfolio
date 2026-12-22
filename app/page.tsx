@@ -161,10 +161,12 @@ export default function Home() {
                   <HelloLoop />
                 </span>
                 <span className="block text-3xl md:text-4xl lg:text-5xl font-medium text-white/90">I&apos;m</span>
-                <span className="gradient-text block mt-2">Swetha Reddy Ganta</span>
+                <span className="hero-name block mt-2 font-serif italic">Swetha Reddy Ganta</span>
               </h1>
               <p className="subheadline mb-6 md:mb-8 max-w-xl">
-                I build AI systems, agentic workflows, and enterprise software that turn research into product impact - from NLP and ML pipelines to production-ready decision tools.
+                My life runs on three C&apos;s — <strong className="font-medium text-white">chess</strong> to think,{" "}
+                <strong className="font-medium text-white">code</strong> to build, and{" "}
+                <strong className="font-medium text-white">coffee</strong> to keep both going.
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <Link href="/projects" className="button-primary inline-flex items-center gap-2">

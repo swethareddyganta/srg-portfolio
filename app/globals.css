@@ -99,6 +99,13 @@
     /* Global neon/glow intensity controls (can be overridden in scopes) */
     --neon-a: 0.2;
     --neon-b: 0.1;
+
+    /* Hero name: sage green on dark roast (gradient stops + glow colour/alpha) */
+    --hero-name-a: 216 228 198;
+    --hero-name-b: 168 190 148;
+    --hero-name-c: 198 214 178;
+    --hero-glow: 156 175 136;
+    --hero-glow-a: 0.4;
   }
 
   .latte {
@@ -138,6 +145,13 @@
     --violet-400: 96 54 42;
     --fuchsia-300: 150 84 72;
     --fuchsia-400: 120 62 52;
+
+    /* Hero name: amber with an amber glow on light latte */
+    --hero-name-a: 146 64 14;
+    --hero-name-b: 180 83 9;
+    --hero-name-c: 217 119 6;
+    --hero-glow: 245 158 11;
+    --hero-glow-a: 0.55;
   }
 }
 
@@ -298,6 +312,21 @@
 
   .gradient-text {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-violet-400 to-blue-400 font-serif italic;
+  }
+
+  /* The hero name: themed gradient (see --hero-name-* per theme) with a glow drawn as a
+     drop-shadow so it halos the letters instead of covering the clipped gradient. */
+  .hero-name {
+    background-image: linear-gradient(90deg, rgb(var(--hero-name-a)), rgb(var(--hero-name-b)) 55%, rgb(var(--hero-name-c)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none !important;
+    animation: none !important;
+    filter:
+      drop-shadow(0 0 0.5rem rgb(var(--hero-glow) / var(--hero-glow-a)))
+      drop-shadow(0 0 1.4rem rgb(var(--hero-glow) / calc(var(--hero-glow-a) * 0.5)));
   }
 
   .gradient-bg {
