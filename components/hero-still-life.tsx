@@ -11,9 +11,10 @@ import { cn } from "@/lib/utils"
 
 const ink = "stroke-white fill-none"
 const stroke = { strokeWidth: 2.6, strokeLinecap: "round", strokeLinejoin: "round" } as const
-// Chess pieces are filled in chess.com green (#81B64C) with the theme ink as outline.
-const pieceBody = "fill-[#81B64C] stroke-white"
-const pieceAccent = "fill-[#6A9A3E] stroke-white"
+// Chess pieces: chess.com green on dark roast, amber on light latte (see --piece-* in globals.css),
+// outlined in the theme ink.
+const pieceBody = "fill-[rgb(var(--piece-fill))] stroke-white"
+const pieceAccent = "fill-[rgb(var(--piece-accent))] stroke-white"
 // Props sit behind the eye, not in front of it: translucent, with a soft shadow.
 const shadow = "opacity-[0.62] [filter:drop-shadow(0_10px_10px_rgb(var(--gray-950)/0.35))]"
 

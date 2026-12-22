@@ -106,6 +106,10 @@
     --hero-name-c: 129 182 76;
     --hero-glow: 129 182 76;
     --hero-glow-a: 0.45;
+
+    /* Hero chess pieces: chess.com green on dark roast */
+    --piece-fill: 129 182 76;
+    --piece-accent: 106 154 62;
   }
 
   .latte {
@@ -152,6 +156,10 @@
     --hero-name-c: 217 119 6;
     --hero-glow: 245 158 11;
     --hero-glow-a: 0.55;
+
+    /* Hero chess pieces: amber on light latte */
+    --piece-fill: 217 119 6;
+    --piece-accent: 180 83 9;
   }
 }
 
@@ -280,9 +288,9 @@
     @apply bg-card border border-gray-800 rounded-xl overflow-hidden transition-transform duration-300 ease-out;
   }
 
-  /* Faint 8x8-style chessboard: alternating espresso / crema squares (theme-aware via --white) */
+  /* Faint chessboard: alternating espresso / crema squares (theme-aware via --white) */
   .board-pattern {
-    background-size: 96px 96px;
+    background-size: 128px 128px;
     background-image: conic-gradient(
       rgb(var(--white) / 0.025) 0 25%,
       transparent 0 50%,
@@ -397,4 +405,10 @@
     animation: liquid-rotate 14s linear infinite;
   }
   .liquid-card::after { display: none; }
+}
+
+/* Light latte: the 1px section/footer rules read as stray lines on cream, so hide them there. */
+.latte section.section,
+.latte footer {
+  border-top-color: transparent;
 }

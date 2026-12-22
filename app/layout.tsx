@@ -8,6 +8,7 @@ import ScrollReveal from "@/components/scroll-reveal"
 import CoffeeCupProgress from "@/components/coffee-cup-progress"
 import SocialDock from "@/components/social-dock"
 import DevBadge, { IS_DEV_SITE } from "@/components/dev-badge"
+import ChessboardBackdrop from "@/components/chessboard-backdrop"
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
@@ -77,8 +78,8 @@ export default function RootLayout({
           enableColorScheme={false}
           disableTransitionOnChange
         >
-          {/* Page backdrop: theme background + faint chessboard */}
-          <div aria-hidden className="fixed inset-0 -z-20 bg-black board-pattern" />
+          {/* Page backdrop: theme background + faint chessboard with drifting pieces */}
+          <ChessboardBackdrop />
           <CoffeeCupProgress />
           <ScrollReveal />
           <Navbar />
