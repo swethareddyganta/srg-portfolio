@@ -81,23 +81,33 @@ export default function InteractiveRoadmap({ items }: { items: RoadmapItem[] }) 
 
   if (width > 0 && n > 1) {
     if (horizontal) {
+      // A gentle meander: uneven spacing, stops at varied heights between the two lines
+      // (levels alternate low/high so every stop is still a soft crest or trough), and
+      // low amplitude so the bends stay rounded rather than pointed.
       const padX = 70
       const arrowRoom = 96
-      const pitch = (width - 2 * padX - arrowRoom) / (n - 1)
-      const top = 130
-      const amp = 190
-      const crestFirst = n % 2 === 1 // so the last stop is always a crest and the arrow climbs
+      const weights = [1, 0.82, 1.22, 0.9, 1.12, 0.8, 1.18, 0.95, 1.05, 0.88]
+      const levels = [0.92, 0.08, 0.7, 0, 1, 0.22, 0.62, 0.05, 0.85, 0.15] // 0 = top line, 1 = bottom line
+      const start = n % 2 === 1 ? 1 : 0 // keeps the last stop high so the arrow climbs
+      const usable = width - 2 * padX - arrowRoom
+      let total = 0
+      for (let i = 0; i < n - 1; i++) total += weights[i % weights.length]
+      const top = 120
+      const amp = 130
+      let x = padX
       for (let i = 0; i < n; i++) {
-        const isCrest = (i % 2 === 0) === crestFirst
-        if (isCrest) crest.add(i)
-        points.push({ x: padX + i * pitch, y: isCrest ? top : top + amp })
+        if (i > 0) x += (usable * weights[(i - 1) % weights.length]) / total
+        const level = levels[(i + start) % levels.length]
+        if (level < 0.5) crest.add(i)
+        points.push({ x, y: top + amp * level })
       }
-      height = top + amp + 130
+      height = top + amp + 125
       road = `M ${fmt(points[0])}`
       for (let i = 1; i < n; i++) {
         const a = points[i - 1]
         const b = points[i]
-        road += ` C ${(a.x + pitch / 2).toFixed(1)} ${a.y.toFixed(1)}, ${(b.x - pitch / 2).toFixed(1)} ${b.y.toFixed(1)}, ${fmt(b)}`
+        const h = (b.x - a.x) * 0.5
+        road += ` C ${(a.x + h).toFixed(1)} ${a.y.toFixed(1)}, ${(b.x - h).toFixed(1)} ${b.y.toFixed(1)}, ${fmt(b)}`
       }
       const last = points[n - 1]
       const c2 = { x: last.x + 52, y: last.y - 34 }
@@ -105,19 +115,23 @@ export default function InteractiveRoadmap({ items }: { items: RoadmapItem[] }) 
       tail = `M ${fmt(last)} C ${last.x + 40} ${last.y}, ${fmt(c2)}, ${fmt(end)}`
       head = arrowHead(c2, end)
     } else {
-      const left = width * 0.27
-      const right = width * 0.73
-      const pitch = 182
+      // Same meander turned vertical: stops alternate sides at slightly varied x, uneven gaps.
+      const xs = [0.3, 0.72, 0.26, 0.7, 0.33, 0.75, 0.28, 0.7, 0.31, 0.73]
+      const gaps = [1, 0.9, 1.1, 0.95, 1.05, 0.9, 1, 1.08, 0.92, 1.04]
+      const pitch = 178
       const top = 48
-      for (let i = 0; i < n; i++) points.push({ x: i % 2 === 0 ? left : right, y: top + i * pitch })
-      height = top + (n - 1) * pitch + 170
+      let y = top
+      for (let i = 0; i < n; i++) {
+        if (i > 0) y += pitch * gaps[(i - 1) % gaps.length]
+        points.push({ x: width * xs[i % xs.length], y })
+      }
+      height = y + 170
       road = `M ${fmt(points[0])}`
-      const reach = (right - left) * 0.55
       for (let i = 1; i < n; i++) {
         const a = points[i - 1]
         const b = points[i]
-        const dir = b.x > a.x ? 1 : -1
-        road += ` C ${(a.x + dir * reach).toFixed(1)} ${a.y.toFixed(1)}, ${(b.x - dir * reach).toFixed(1)} ${b.y.toFixed(1)}, ${fmt(b)}`
+        const reach = (b.x - a.x) * 0.55
+        road += ` C ${(a.x + reach).toFixed(1)} ${a.y.toFixed(1)}, ${(b.x - reach).toFixed(1)} ${b.y.toFixed(1)}, ${fmt(b)}`
       }
       const last = points[n - 1]
       const dir = last.x < width / 2 ? 1 : -1
