@@ -11,7 +11,8 @@ import { cn } from "@/lib/utils"
 
 const ink = "stroke-white fill-none"
 const stroke = { strokeWidth: 2.6, strokeLinecap: "round", strokeLinejoin: "round" } as const
-const shadow = "[filter:drop-shadow(0_14px_14px_rgb(var(--gray-950)/0.5))]"
+// Props sit behind the eye, not in front of it: translucent, with a soft shadow.
+const shadow = "opacity-[0.62] [filter:drop-shadow(0_10px_10px_rgb(var(--gray-950)/0.35))]"
 
 function Pawn({ transform }: { transform: string }) {
   return (
@@ -38,31 +39,49 @@ function King({ transform }: { transform: string }) {
 }
 
 function Knight({ transform }: { transform: string }) {
-  // Staunton horse head facing left: chest, throat, muzzle, forehead, ears, crest, neck.
+  // Staunton horse head in profile, facing left: the muzzle points down and forward,
+  // one ear sits at the top of the head, the mane runs down the back of the neck.
   return (
     <g transform={transform}>
       <path
-        d="M28 112C26 96 24 84 30 70C22 66 16 60 14 54C12 46 14 40 20 36C26 30 34 26 42 22C44 14 48 8 52 6C56 12 56 18 56 22C72 28 82 44 80 62C78 80 74 96 74 112Z"
+        d="M30 114C30 104 30 92 30 84C24 84 16 84 12 80C6 74 8 62 14 54C20 46 26 40 34 34C36 28 38 22 42 18C46 22 47 26 48 30C64 34 80 46 80 68C80 86 76 100 72 114Z"
         className="fill-black/70 stroke-white"
         {...stroke}
       />
-      <path d="M58 26q8 8 6 20q6 10 2 24q6 12 4 26" className={ink} strokeWidth="2" />
-      <path d="M15 56l10 2" className={ink} {...stroke} />
-      <path d="M17 44q2 2 4 1" className={ink} strokeWidth="2" />
-      <circle cx="40" cy="38" r="2.8" className="fill-white" />
-      <path d="M18 116q32-8 64 0l4 12q-36 8-72 0z" className="fill-black/70 stroke-white" {...stroke} />
+      <path d="M50 36q10 6 6 18q8 8 4 20q8 10 6 24" className={ink} strokeWidth="2" />
+      <path d="M14 80l9 1" className={ink} strokeWidth="2" />
+      <path d="M13 70q3 0 4 3" className={ink} strokeWidth="2" />
+      <ellipse cx="31" cy="53" rx="2.8" ry="2.4" className="fill-white" />
+      <path d="M20 118q30-8 60 0l4 12q-34 8-68 0z" className="fill-black/70 stroke-white" {...stroke} />
+    </g>
+  )
+}
+
+function Queen({ transform }: { transform: string }) {
+  // Coronet with pointed cusps and balls, collar, tapered body, base.
+  return (
+    <g transform={transform}>
+      <circle cx="35" cy="9" r="4" className="fill-purple-500/70 stroke-white" {...stroke} />
+      <path d="M19 36l4-18 7 12 5-16 5 16 7-12 4 18z" className="fill-black/70 stroke-white" {...stroke} />
+      <circle cx="23" cy="18" r="3" className="fill-purple-500/70 stroke-white" strokeWidth="2" />
+      <circle cx="47" cy="18" r="3" className="fill-purple-500/70 stroke-white" strokeWidth="2" />
+      <path d="M18 40q17-6 34 0l-1 6q-16 5-32 0z" className="fill-purple-500/70 stroke-white" {...stroke} />
+      <path d="M26 46q4 20-7 42h32q-11-22-7-42z" className="fill-black/70 stroke-white" {...stroke} />
+      <path d="M12 92q23-8 46 0l3 12q-26 8-52 0z" className="fill-black/70 stroke-white" {...stroke} />
     </g>
   )
 }
 
 export function ChessPieces({ className }: { className?: string }) {
+  // Bases share one ground line (y≈250); the group overlaps like a real cluster.
   return (
-    <svg viewBox="0 0 250 262" aria-hidden className={cn("text-white", shadow, className)}>
-      <ellipse cx="128" cy="252" rx="118" ry="9" className="fill-gray-950/40" />
-      <Knight transform="translate(0 58) scale(1.5)" />
-      <King transform="translate(100 20) scale(1.75)" />
+    <svg viewBox="0 0 270 262" aria-hidden className={cn("text-white", shadow, className)}>
+      <ellipse cx="140" cy="252" rx="128" ry="9" className="fill-gray-950/40" />
+      <Queen transform="translate(96 80) scale(1.6)" />
+      <Knight transform="translate(0 68) scale(1.4)" />
+      <King transform="translate(170 54) scale(1.75)" />
       {/* toppled pawn in front, head toward the card */}
-      <Pawn transform="translate(250 192) rotate(90) scale(1.4)" />
+      <Pawn transform="translate(270 192) rotate(90) scale(1.4)" />
     </svg>
   )
 }
@@ -127,7 +146,7 @@ export function StillLifeFrame({ children, className }: { children: ReactNode; c
       {children}
       <Laptop className="pointer-events-none absolute -top-[14%] right-[-3%] z-10 w-[46%]" />
       <CoffeeCup className="pointer-events-none absolute -right-[19%] top-[12%] z-10 w-[29%]" />
-      <ChessPieces className="pointer-events-none absolute -left-[28%] bottom-[-6%] z-10 w-[52%]" />
+      <ChessPieces className="pointer-events-none absolute -left-[40%] bottom-[-6%] z-10 w-[56%]" />
     </div>
   )
 }
