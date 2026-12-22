@@ -5,6 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { RESUME_HREF } from "@/components/social-dock"
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -50,11 +51,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center space-x-8">
             <NavLink href="/projects" label="Projects" pathname={pathname} onClick={closeMenu} />
             <NavLink href="/experience" label="Experience" pathname={pathname} onClick={closeMenu} />
-            <Link
-              href="https://drive.google.com/file/d/1MBG8PCtxF8FQmJgHNiP1yIC1LM-Udopk/view?usp=drivesdk"
-              className="button-primary"
-              target="_blank"
-            >
+            <Link href={RESUME_HREF} className="button-primary" target="_blank" rel="noreferrer">
               Resume
             </Link>
           </div>
@@ -82,9 +79,10 @@ export default function Navbar() {
           <NavLink href="/projects" label="Projects" pathname={pathname} onClick={closeMenu} mobile />
           <NavLink href="/experience" label="Experience" pathname={pathname} onClick={closeMenu} mobile />
           <Link
-            href="https://drive.google.com/file/d/1MBG8PCtxF8FQmJgHNiP1yIC1LM-Udopk/view?usp=drivesdk"
+            href={RESUME_HREF}
             className="button-primary px-8 py-3 text-base"
             target="_blank"
+            rel="noreferrer"
             onClick={closeMenu}
           >
             Resume

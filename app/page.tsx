@@ -1,7 +1,8 @@
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight, Github, Linkedin, Mail, FileText, GraduationCap, Cloud } from "lucide-react"
+import { ArrowRight, MapPin } from "lucide-react"
 import ProjectCard from "@/components/project-card"
+import { RESUME_HREF, SocialRow } from "@/components/social-dock"
 import type { TimelineItem } from "@/components/roadmap-timeline"
 import InteractiveRoadmap from "@/components/interactive-roadmap"
 import EducationCard from "@/components/education-card"
@@ -26,40 +27,6 @@ function SocialButton({ href, icon, label, download, target }: SocialButtonProps
     >
       {icon}
       <span className="text-sm font-medium">{label}</span>
-    </Link>
-  )
-}
-
-type SocialOrbProps = {
-  href: string
-  label: string
-  icon: ReactNode
-  angleDeg: number
-  baseRadiusRem?: number
-  hoverRadiusRem?: number
-}
-
-function SocialOrb({ href, label, icon, angleDeg, baseRadiusRem = 12 }: SocialOrbProps) {
-  return (
-    <Link
-      href={href}
-      target={href.startsWith("http") || href.startsWith("mailto:") ? "_blank" : undefined}
-      className={`group absolute z-20 left-1/2 top-1/2`}
-      style={{
-        // @ts-ignore - CSS custom props
-        ['--angle' as any]: `${angleDeg}deg`,
-        ['--r' as any]: `${baseRadiusRem}rem`,
-        transform: `translate(-50%, -50%) rotate(var(--angle)) translateX(var(--r)) rotate(calc(-1 * var(--angle)))`,
-      }}
-    >
-      <span className="inline-flex items-center gap-0 px-0 h-11 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-lg transition-all duration-300 ease-out text-white/90 hover:text-white hover:bg-white/20 group-hover:px-4 group-hover:gap-2">
-        <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-purple-500/40 to-blue-500/40 shadow-[0_0_20px_rgba(147,51,234,0.35)] border border-white/20">
-          {icon}
-        </span>
-        <span className="w-0 overflow-hidden whitespace-nowrap text-sm font-medium transition-all duration-300 ease-out group-hover:w-40">
-          {label}
-        </span>
-      </span>
     </Link>
   )
 }
@@ -199,65 +166,25 @@ export default function Home() {
             </div>
             <div className="relative lg:justify-self-center">
               {/* Aura behind */}
-              <div className="pointer-events-none absolute -inset-10 bg-gradient-to-br from-purple-500/25 via-fuchsia-500/20 to-blue-500/25 blur-3xl rounded-full"></div>
-              {/* Orbit container sized to image */}
-              <div className="relative mx-auto w-56 h-56 sm:w-64 sm:h-64 lg:w-80 lg:h-80">
-                {/* Profile circle */}
-                <div className="absolute inset-0 rounded-full overflow-hidden">
+              <div className="pointer-events-none absolute -inset-10 rounded-full bg-gradient-to-br from-purple-500/25 via-fuchsia-500/20 to-blue-500/25 blur-3xl"></div>
+              <figure className="relative mx-auto w-64 sm:w-72 lg:w-80">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_0_40px_rgba(147,51,234,0.3)]">
                   <Image
-                    src="/images/profile.png"
-                    alt="Portrait of Swetha Reddy Ganta"
+                    src="/images/profile.jpg"
+                    alt="Swetha Reddy Ganta smiling in Times Square, New York, at night"
                     fill
-                    sizes="(min-width: 1024px) 40vw, 100vw"
+                    sizes="(min-width: 1024px) 20rem, (min-width: 640px) 18rem, 16rem"
                     className="object-cover"
                     priority
                   />
                 </div>
-                {/* Social orbit (evenly spaced around the circle) with slow rotation */}
-                <div className="absolute inset-0 z-10 animate-[spin_40s_linear_infinite] [animation-direction:reverse]">
-                  <SocialOrb
-                    href="https://www.linkedin.com/in/swetha-reddy-ganta"
-                    label="LinkedIn"
-                    icon={<Linkedin className="h-5 w-5" />}
-                    angleDeg={0}
-                  />
-                  <SocialOrb
-                    href="mailto:swethaganta0408@gmail.com"
-                    label="Email"
-                    icon={<Mail className="h-5 w-5" />}
-                    angleDeg={72}
-                  />
-                  <SocialOrb
-                    href="https://github.com/swethareddyganta"
-                    label="GitHub"
-                    icon={<Github className="h-5 w-5" />}
-                    angleDeg={144}
-                  />
-                  <SocialOrb
-                    href="https://scholar.google.com/citations?user=46_UcSkAAAAJ&hl=en"
-                    label="Scholar"
-                    icon={<GraduationCap className="h-5 w-5" />}
-                    angleDeg={216}
-                  />
-                  <SocialOrb
-                    href="https://drive.google.com/file/d/1dLnp62n5CxCiODr-ROa9OLU4Au-RIb4-/view?usp=sharing"
-                    label="Cloud Certifications"
-                    icon={<Cloud className="h-5 w-5" />}
-                    angleDeg={288}
-                  />
-                </div>
-              </div>
-              {/* Resume capsule */}
-              <div className="mt-8 flex justify-center z-10 relative">
-                <Link
-                  href="https://drive.google.com/file/d/1MBG8PCtxF8FQmJgHNiP1yIC1LM-Udopk/view?usp=drivesdk"
-                  target="_blank"
-                  className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-gray-800 text-white/90 hover:text-white transition-colors shadow-sm"
-                >
-                  <FileText className="h-5 w-5" />
-                  <span className="text-sm font-medium">Resume</span>
-                </Link>
-              </div>
+                <figcaption className="pointer-events-none absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[11px] tracking-wide text-white/85 backdrop-blur-md">
+                  <MapPin className="h-3 w-3" aria-hidden />
+                  Times Square, NYC
+                </figcaption>
+              </figure>
+              {/* Below xl the fixed dock is hidden, so the same links sit here. */}
+              <SocialRow className="relative z-10 mt-8 xl:hidden" />
             </div>
           </div>
         </div>
@@ -360,18 +287,31 @@ export default function Home() {
         },
         {
           id: "exp-arrant",
-          date: "Apr 2025 – Present",
+          date: "Apr 2025 – Nov 2025",
           title: "Software Engineer I",
           subtitle: "Arrant Tech",
           type: "experience",
-          description: "I build AI agents, wire up Workday integrations, and craft cleanroom software at Arrant Tech.",
+          description: "Cleanroom HVAC compliance platform (Next.js/TypeScript, Django) that cut manual engineering effort by 30%; Workday implementation with Azure DevOps CI/CD; Python NLP identity matching and RAG pipelines in Workday Extend.",
           location: "Coppell, TX",
-          isCurrent: true,
           links: [
             { label: "LifeConnect", href: "https://lifeconnect-74hf.vercel.app/", external: true, type: "github" },
             { label: "Cloud Certifications", href: "https://drive.google.com/file/d/1dLnp62n5CxCiODr-ROa9OLU4Au-RIb4-/view?usp=sharing", external: true, type: "certificate" }
           ],
-          tags: ["Agents", "Workday", "OAuth"],
+          tags: ["Next.js", "Django", "RAG", "Workday"],
+        },
+        {
+          id: "exp-walmart",
+          date: "Nov 2025 – Present",
+          title: "Full Stack Software Developer",
+          subtitle: "Walmart Global Tech",
+          type: "experience",
+          description: "Assessment platform on Java/Spring Boot and Next.js that replaced a manual process across 4,500 applications; multi-agent incident root-cause analysis on Google ADK and A2A; RAG policy-search MCP server with hybrid retrieval.",
+          location: "Irving, TX (Remote)",
+          isCurrent: true,
+          links: [
+            { label: "Walmart Global Tech", href: "https://tech.walmart.com/", external: true, type: "github" },
+          ],
+          tags: ["Spring Boot", "Next.js", "Agents", "MCP"],
         },
       ]) as any[]}
       />
@@ -394,16 +334,35 @@ export default function Home() {
           </div>
           <div className="space-y-12">
             <ExperienceCard
+              title="Full Stack Software Developer"
+              company="Walmart Global Tech"
+              companyLink="https://tech.walmart.com/"
+              period="Nov 2025 – Present"
+              description="Building an end-to-end assessment platform on Java/Spring Boot and Next.js/React/TypeScript that replaced a manual Excel process across 4,500 applications, cutting a 3–4 month cycle to about 2 minutes, alongside agentic AI tooling on Google ADK and A2A and a RAG-based MCP server for policy search."
+              image="/images/experience-4.png"
+              achievements={[
+                "Designed and built 40+ production REST APIs with authentication, pagination, filtering, validation and consistent errors, secured with SSO, JWT validation and Spring Security role-based access.",
+                "Built bulk assessment sending, custom templates, a status dashboard, a review queue and an automated notification and escalation service on Spring @Scheduled with SMTP fallback.",
+                "Built a multi-agent platform on Google ADK that coordinates sub-agents over A2A for Kafka incident root-cause analysis, with Redis-backed SSE streaming of live incident updates.",
+                "Launched a RAG policy-search MCP server with Reciprocal Rank Fusion hybrid search and Redis prompt caching; raised agent payload capacity 16x with a Redis artifact service.",
+                "Shipped engineering-health dashboards for 10,000+ managers and kept releases at 80%+ test coverage (Jest, JUnit, pytest) behind SonarQube quality gates.",
+              ]}
+              projectLinks={[]}
+            />
+
+            <ExperienceCard
               title="Software Engineer I"
               company="Arrant Tech"
               companyLink="#"
-              period="Apr 2025 - Present"
-              description={
-                `Led development of LifeConnect AI agent, designed cleanroom HVAC compliance platforms, and integrated Workday with RAG pipelines to accelerate decision-making. I also enhanced enterprise security by implementing OAuth/JWT systems with rate limiting to safeguard against vulnerabilities.
-`}
-
+              period="Apr 2025 – Nov 2025"
+              description="Shipped a cleanroom HVAC compliance platform on Next.js/TypeScript with a Django backend, led a Workday implementation with Azure DevOps CI/CD, and built Python NLP and RAG services that fed candidate and job-fit data into Workday Extend."
               image="/images/experience-1.jpeg"
-              achievements={[]}
+              achievements={[
+                "Automated GMP compliance calculations, cutting manual engineering effort by 30%.",
+                "Boosted identity-match accuracy by 65% across 10K+ LinkedIn, GitHub and Instagram profiles with a Python NLP matching engine on microservices.",
+                "Integrated RAG pipelines into Workday Extend, lowering campaign processing latency by 40%.",
+                "Implemented JWT/OAuth 2.0 authentication with API rate limiting, reducing SQL injection and XSS vulnerabilities by 30%.",
+              ]}
               projectLinks={[
                 { label: "Virtual Clean Rooms", href: "https://clean-room-ten.vercel.app/" },
                 { label: "LifeConnect", href: "https://lifeconnect-74hf.vercel.app/" },
@@ -635,7 +594,7 @@ export default function Home() {
               <Link href="/experience" className="text-sm text-gray-400 hover:text-white transition-colors">
                 Experience
               </Link>
-              <Link href="https://drive.google.com/file/d/1MBG8PCtxF8FQmJgHNiP1yIC1LM-Udopk/view?usp=drivesdk" className="text-sm text-gray-400 hover:text-white transition-colors" target="_blank">
+              <Link href={RESUME_HREF} className="text-sm text-gray-400 hover:text-white transition-colors" target="_blank" rel="noreferrer">
                 Resume
               </Link>
             </div>

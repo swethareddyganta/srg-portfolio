@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils"
 import { ThemeProvider } from "@/components/theme-provider"
 import Navbar from "@/components/navbar"
 import ScrollReveal from "@/components/scroll-reveal"
+import SocialDock from "@/components/social-dock"
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
@@ -33,7 +34,7 @@ export const metadata = {
     url: "/",
     siteName: "Swetha Reddy Ganta",
     images: [
-      { url: "/images/profile.jpeg", width: 1200, height: 630, alt: "Swetha Reddy Ganta" },
+      { url: "/images/og.jpg", width: 1200, height: 630, alt: "Swetha Reddy Ganta in Times Square, New York" },
     ],
     locale: "en_US",
     type: "website",
@@ -43,7 +44,7 @@ export const metadata = {
     title: "Swetha Reddy Ganta | AI Engineer",
     description:
       "AI Engineer specializing in machine learning, deep learning, NLP, and computer vision.",
-    images: ["/images/profile.jpeg"],
+    images: ["/images/og.jpg"],
   },
   alternates: {
     canonical: "/",
@@ -62,6 +63,7 @@ export default function RootLayout({
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} enableColorScheme={false} disableTransitionOnChange>
           <ScrollReveal />
           <Navbar />
+          <SocialDock />
           {children}
         </ThemeProvider>
       </body>
