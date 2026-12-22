@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { Briefcase, Code, ExternalLink, GraduationCap, X } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -20,70 +20,35 @@ type RoadmapItem = {
   isCurrent?: boolean
 }
 
+type Point = { x: number; y: number }
+
 /**
- * The professional roadmap as a snake road: stops are laid out in rows that
- * alternate direction (left→right, then right→left), and one continuous road
- * runs through every stop with a U-turn at the end of each row. The road is an
- * SVG path drawn from the measured stop positions, so it follows the grid at
- * every viewport width (4 stops per row on desktop, 3 on tablet, 2 on phones).
+ * The professional roadmap as one winding road: stops alternate between the
+ * crest and the trough of a wave that sweeps left to right and ends in an
+ * arrow pointing onward. Labels sit above crest stops and below trough stops.
+ * On narrow screens the same wave runs top to bottom with stops alternating
+ * left and right. Geometry is computed from the board width, so the road is
+ * exact at every size.
  */
 export default function InteractiveRoadmap({ items }: { items: RoadmapItem[] }) {
   const boardRef = useRef<HTMLDivElement | null>(null)
-  const stopRefs = useRef<Array<HTMLDivElement | null>>([])
-  const [cols, setCols] = useState(4)
-  const [road, setRoad] = useState<{ d: string; w: number; h: number } | null>(null)
+  const [width, setWidth] = useState(0)
   const [active, setActive] = useState<string | null>(null)
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const measure = useCallback(() => {
-    const board = boardRef.current
-    if (!board) return
-    const box = board.getBoundingClientRect()
-    const points: Array<{ x: number; y: number }> = []
-    for (let i = 0; i < items.length; i++) {
-      const el = stopRefs.current[i]
-      if (!el) return
-      const r = el.getBoundingClientRect()
-      points.push({ x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2 })
-    }
-    if (points.length < 2) return
-    // Wide enough that the turn clears the labels under the end-of-row stops.
-    const bulge = Math.max(56, (box.width / cols) * 0.58)
-    let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`
-    for (let i = 1; i < points.length; i++) {
-      const a = points[i - 1]
-      const b = points[i]
-      if (i % cols !== 0) {
-        d += ` L ${b.x.toFixed(1)} ${b.y.toFixed(1)}`
-      } else {
-        // End of a row: U-turn that bulges outward in the direction the row was travelling.
-        const dir = Math.floor((i - 1) / cols) % 2 === 0 ? 1 : -1
-        const cx = (a.x + dir * bulge).toFixed(1)
-        d += ` C ${cx} ${a.y.toFixed(1)}, ${cx} ${b.y.toFixed(1)}, ${b.x.toFixed(1)} ${b.y.toFixed(1)}`
-      }
-    }
-    setRoad({ d, w: box.width, h: box.height })
-  }, [cols, items.length])
-
-  // Columns follow the board's width; the road is re-measured whenever anything moves.
   useLayoutEffect(() => {
     const board = boardRef.current
     if (!board) return
-    const update = () => {
-      const w = board.clientWidth
-      setCols(w >= 900 ? 4 : w >= 560 ? 3 : 2)
-      measure()
-    }
+    const update = () => setWidth(board.clientWidth)
     update()
     const observer = new ResizeObserver(update)
     observer.observe(board)
     return () => observer.disconnect()
-  }, [measure])
+  }, [])
 
-  useEffect(() => {
-    measure()
-    document.fonts?.ready.then(measure)
-  }, [measure, cols])
+  useEffect(() => () => {
+    if (hideTimer.current) clearTimeout(hideTimer.current)
+  }, [])
 
   const show = (id: string) => {
     if (hideTimer.current) clearTimeout(hideTimer.current)
@@ -92,9 +57,76 @@ export default function InteractiveRoadmap({ items }: { items: RoadmapItem[] }) 
   const hide = () => {
     hideTimer.current = setTimeout(() => setActive(null), 250)
   }
-  useEffect(() => () => {
-    if (hideTimer.current) clearTimeout(hideTimer.current)
-  }, [])
+
+  // ---- geometry -----------------------------------------------------------
+  const n = items.length
+  const horizontal = width >= 900
+  const points: Point[] = []
+  let height = 0
+  let road = ""
+  let tail = ""
+  let head: Point[] = []
+  let crest = new Set<number>()
+
+  const fmt = (p: Point) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`
+  const arrowHead = (from: Point, to: Point) => {
+    const vx = to.x - from.x
+    const vy = to.y - from.y
+    const len = Math.hypot(vx, vy) || 1
+    const ux = vx / len
+    const uy = vy / len
+    const tip = { x: to.x + ux * 20, y: to.y + uy * 20 }
+    return [tip, { x: to.x - ux * 2 - uy * 15, y: to.y - uy * 2 + ux * 15 }, { x: to.x - ux * 2 + uy * 15, y: to.y - uy * 2 - ux * 15 }]
+  }
+
+  if (width > 0 && n > 1) {
+    if (horizontal) {
+      const padX = 70
+      const arrowRoom = 96
+      const pitch = (width - 2 * padX - arrowRoom) / (n - 1)
+      const top = 130
+      const amp = 190
+      const crestFirst = n % 2 === 1 // so the last stop is always a crest and the arrow climbs
+      for (let i = 0; i < n; i++) {
+        const isCrest = (i % 2 === 0) === crestFirst
+        if (isCrest) crest.add(i)
+        points.push({ x: padX + i * pitch, y: isCrest ? top : top + amp })
+      }
+      height = top + amp + 130
+      road = `M ${fmt(points[0])}`
+      for (let i = 1; i < n; i++) {
+        const a = points[i - 1]
+        const b = points[i]
+        road += ` C ${(a.x + pitch / 2).toFixed(1)} ${a.y.toFixed(1)}, ${(b.x - pitch / 2).toFixed(1)} ${b.y.toFixed(1)}, ${fmt(b)}`
+      }
+      const last = points[n - 1]
+      const c2 = { x: last.x + 52, y: last.y - 34 }
+      const end = { x: last.x + 76, y: last.y - 62 }
+      tail = `M ${fmt(last)} C ${last.x + 40} ${last.y}, ${fmt(c2)}, ${fmt(end)}`
+      head = arrowHead(c2, end)
+    } else {
+      const left = width * 0.27
+      const right = width * 0.73
+      const pitch = 182
+      const top = 48
+      for (let i = 0; i < n; i++) points.push({ x: i % 2 === 0 ? left : right, y: top + i * pitch })
+      height = top + (n - 1) * pitch + 170
+      road = `M ${fmt(points[0])}`
+      const reach = (right - left) * 0.55
+      for (let i = 1; i < n; i++) {
+        const a = points[i - 1]
+        const b = points[i]
+        const dir = b.x > a.x ? 1 : -1
+        road += ` C ${(a.x + dir * reach).toFixed(1)} ${a.y.toFixed(1)}, ${(b.x - dir * reach).toFixed(1)} ${b.y.toFixed(1)}, ${fmt(b)}`
+      }
+      const last = points[n - 1]
+      const dir = last.x < width / 2 ? 1 : -1
+      const c2 = { x: last.x + dir * 26, y: last.y + 70 }
+      const end = { x: last.x + dir * 40, y: last.y + 104 }
+      tail = `M ${fmt(last)} C ${last.x} ${last.y + 44}, ${fmt(c2)}, ${fmt(end)}`
+      head = arrowHead(c2, end)
+    }
+  }
 
   return (
     <section id="roadmap" className="section border-t border-gray-800">
@@ -107,104 +139,110 @@ export default function InteractiveRoadmap({ items }: { items: RoadmapItem[] }) 
           <p className="subheadline mx-auto">The path that led me to where I am today</p>
         </div>
 
-        <div className="text-center mb-10 text-sm text-gray-400">
+        <div className="text-center mb-8 text-sm text-gray-400">
           <span className="inline-flex items-center gap-2 mr-5"><span className="w-3 h-3 rounded-full bg-blue-500" />Education</span>
           <span className="inline-flex items-center gap-2 mr-5"><span className="w-3 h-3 rounded-full bg-orange-500" />Internship</span>
           <span className="inline-flex items-center gap-2"><span className="w-3 h-3 rounded-full bg-purple-500" />Experience</span>
         </div>
 
-        <div ref={boardRef} className="relative px-2 py-4">
-          {/* The road, drawn through the measured stop centres */}
-          {road && (
-            <svg
-              aria-hidden
-              className="pointer-events-none absolute inset-0 z-0"
-              width={road.w}
-              height={road.h}
-              viewBox={`0 0 ${road.w} ${road.h}`}
-            >
-              <path d={road.d} fill="none" className="stroke-gray-800" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" />
-              <path d={road.d} fill="none" className="stroke-gray-700/70" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" />
-              <path d={road.d} fill="none" className="stroke-white/60 path-anim" strokeWidth="2" strokeLinecap="round" />
+        <div ref={boardRef} className="relative" style={{ height: height || 420 }}>
+          {width > 0 && (
+            <svg aria-hidden className="pointer-events-none absolute inset-0 z-0" width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
+              <path d={`${road} ${tail}`} fill="none" className="stroke-gray-800" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={`${road} ${tail}`} fill="none" className="stroke-gray-700/70" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" />
+              <path d={road} fill="none" className="stroke-white/60 path-anim" strokeWidth="2" strokeLinecap="round" />
+              {head.length === 3 && (
+                <polygon points={head.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")} className="fill-gray-800 stroke-gray-800" strokeWidth="6" strokeLinejoin="round" />
+              )}
             </svg>
           )}
 
-          <div className="relative z-10 grid gap-y-14 gap-x-2" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
-            {items.map((item, i) => {
-              const row = Math.floor(i / cols)
-              const col = row % 2 === 0 ? i % cols : cols - 1 - (i % cols)
-              const Icon = item.type === "education" ? GraduationCap : item.type === "experience" ? Briefcase : Code
-              const tint =
-                item.status === "cancelled"
-                  ? "border-red-500 bg-red-500/20"
-                  : item.type === "education"
-                    ? "border-blue-500 bg-blue-500/20"
-                    : item.type === "experience"
-                      ? "border-purple-500 bg-purple-500/20"
-                      : "border-orange-500 bg-orange-500/20"
-              const open = active === item.id && item.status !== "cancelled"
-              return (
-                <div key={item.id} className="relative flex flex-col items-center" style={{ gridColumn: col + 1, gridRow: row + 1 }}>
-                  {/* Stop: solid page-colour disc so the road does not show through, tinted ring on top */}
+          {points.map((p, i) => {
+            const item = items[i]
+            const Icon = item.type === "education" ? GraduationCap : item.type === "experience" ? Briefcase : Code
+            const tint =
+              item.status === "cancelled"
+                ? "border-red-500 bg-red-500/20"
+                : item.type === "education"
+                  ? "border-blue-500 bg-blue-500/20"
+                  : item.type === "experience"
+                    ? "border-purple-500 bg-purple-500/20"
+                    : "border-orange-500 bg-orange-500/20"
+            const open = active === item.id && item.status !== "cancelled"
+            const labelAbove = horizontal && crest.has(i)
+            const onLeft = !horizontal && p.x < width / 2
+            return (
+              <div
+                key={item.id}
+                className="absolute z-10 h-16 w-16 -translate-x-1/2 -translate-y-1/2 md:h-20 md:w-20"
+                style={{ left: p.x, top: p.y }}
+              >
+                {/* Stop: solid page-colour disc so the road does not show through, tinted ring on top */}
+                <div
+                  className="h-full w-full rounded-full bg-black"
+                  onMouseEnter={() => show(item.id)}
+                  onMouseLeave={hide}
+                  onClick={() => setActive(active === item.id ? null : item.id)}
+                >
                   <div
-                    ref={(el) => {
-                      stopRefs.current[i] = el
-                    }}
-                    className="rounded-full bg-black"
+                    className={cn(
+                      "relative flex h-full w-full cursor-pointer items-center justify-center rounded-full border-2 transition-all duration-300 hover:scale-[1.04] hover:shadow-lg hover:shadow-purple-500/30",
+                      tint,
+                    )}
+                  >
+                    {item.status === "cancelled" ? <X className="h-7 w-7 text-red-500" /> : <Icon className="h-7 w-7 md:h-8 md:w-8 text-white" />}
+                    {item.isCurrent && <span className="absolute -top-1.5 -right-1.5 h-3.5 w-3.5 rounded-full bg-green-500 animate-pulse" />}
+                  </div>
+                </div>
+
+                <div
+                  className={cn(
+                    "absolute left-1/2 w-36 -translate-x-1/2 px-1 text-center md:w-44",
+                    labelAbove ? "bottom-[calc(100%+10px)]" : "top-[calc(100%+10px)]",
+                  )}
+                >
+                  <h4 className="text-sm font-medium leading-tight text-white">{item.title}</h4>
+                  {item.subtitle && <p className="mt-0.5 text-xs leading-tight text-purple-300">{item.subtitle}</p>}
+                  <p className="mt-1 text-xs leading-tight text-gray-400">{item.date}</p>
+                  {item.location && <p className="text-xs leading-tight text-gray-500">{item.location}</p>}
+                </div>
+
+                {open && (
+                  <div
+                    className={cn(
+                      "absolute z-20 w-64 max-w-[80vw] rounded-lg border border-gray-800 bg-card p-4 shadow-xl",
+                      horizontal
+                        ? cn("left-1/2 -translate-x-1/2", labelAbove ? "top-[calc(100%+10px)]" : "bottom-[calc(100%+10px)]")
+                        : cn("top-0", onLeft ? "left-[calc(100%+12px)]" : "right-[calc(100%+12px)]"),
+                    )}
                     onMouseEnter={() => show(item.id)}
                     onMouseLeave={hide}
-                    onClick={() => setActive(active === item.id ? null : item.id)}
                   >
-                    <div
-                      className={cn(
-                        "relative flex h-16 w-16 md:h-20 md:w-20 cursor-pointer items-center justify-center rounded-full border-2 transition-all duration-300 hover:scale-[1.04] hover:shadow-lg hover:shadow-purple-500/30",
-                        tint,
-                      )}
-                    >
-                      {item.status === "cancelled" ? <X className="h-7 w-7 text-red-500" /> : <Icon className="h-7 w-7 md:h-8 md:w-8 text-white" />}
-                      {item.isCurrent && <span className="absolute -top-1.5 -right-1.5 h-3.5 w-3.5 rounded-full bg-green-500 animate-pulse" />}
-                    </div>
+                    <div className="mb-3 text-sm text-white">{item.description}</div>
+                    {item.links && item.links.length > 0 && (
+                      <div className="space-y-2">
+                        {item.links.map((link, k) => (
+                          <Link
+                            key={k}
+                            href={link.href}
+                            target={link.external ? "_blank" : undefined}
+                            rel={link.external ? "noreferrer" : undefined}
+                            className="block text-sm text-purple-400 transition-colors hover:text-purple-300"
+                          >
+                            <ExternalLink className="mr-2 inline h-3.5 w-3.5" />
+                            {link.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                   </div>
-
-                  <div className="mt-3 max-w-[124px] sm:max-w-[150px] md:max-w-[170px] px-1 text-center">
-                    <h4 className="text-sm font-medium leading-tight text-white">{item.title}</h4>
-                    {item.subtitle && <p className="mt-0.5 text-xs leading-tight text-purple-300">{item.subtitle}</p>}
-                    <p className="mt-1 text-xs leading-tight text-gray-400">{item.date}</p>
-                    {item.location && <p className="text-xs leading-tight text-gray-500">{item.location}</p>}
-                  </div>
-
-                  {open && (
-                    <div
-                      className="absolute top-full z-20 mt-2 w-64 max-w-[80vw] rounded-lg border border-gray-800 bg-card p-4 shadow-xl"
-                      onMouseEnter={() => show(item.id)}
-                      onMouseLeave={hide}
-                    >
-                      <div className="mb-3 text-sm text-white">{item.description}</div>
-                      {item.links && item.links.length > 0 && (
-                        <div className="space-y-2">
-                          {item.links.map((link, k) => (
-                            <Link
-                              key={k}
-                              href={link.href}
-                              target={link.external ? "_blank" : undefined}
-                              rel={link.external ? "noreferrer" : undefined}
-                              className="block text-sm text-purple-400 transition-colors hover:text-purple-300"
-                            >
-                              <ExternalLink className="mr-2 inline h-3.5 w-3.5" />
-                              {link.label}
-                            </Link>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-              )
-            })}
-          </div>
+                )}
+              </div>
+            )
+          })}
         </div>
 
-        <p className="mt-14 text-center text-sm text-gray-400">Hover or tap a stop to see what happened there.</p>
+        <p className="mt-10 text-center text-sm text-gray-400">Hover or tap a stop to see what happened there.</p>
       </div>
     </section>
   )

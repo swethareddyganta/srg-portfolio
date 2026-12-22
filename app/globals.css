@@ -410,8 +410,8 @@
   .liquid-card::after { display: none; }
 }
 
-/* Light latte: the 1px section/footer rules read as stray lines on cream, so hide them there. */
+/* Light latte: section/footer rules in a light cream rather than the dark brown line. */
 .latte section.section,
 .latte footer {
-  border-top-color: transparent;
+  border-top-color: rgb(var(--gray-200) / 0.7);
 }
