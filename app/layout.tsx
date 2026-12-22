@@ -7,6 +7,7 @@ import Navbar from "@/components/navbar"
 import ScrollReveal from "@/components/scroll-reveal"
 import CoffeeCupProgress from "@/components/coffee-cup-progress"
 import SocialDock from "@/components/social-dock"
+import DevBadge, { IS_DEV_SITE } from "@/components/dev-badge"
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
@@ -56,6 +57,8 @@ export const metadata = {
   alternates: {
     canonical: "/",
   },
+  // The dev deployment must never be indexed; production keeps the defaults.
+  ...(IS_DEV_SITE ? { robots: { index: false, follow: false } } : {}),
 }
 
 export default function RootLayout({
@@ -80,6 +83,7 @@ export default function RootLayout({
           <ScrollReveal />
           <Navbar />
           <SocialDock />
+          <DevBadge />
           {children}
         </ThemeProvider>
       </body>
