@@ -4,30 +4,30 @@
 
 @layer base {
   :root {
-    /* ===== Dark roast (default) ===== */
-    --background: 20 35% 10%;
+    /* ===== Dark roast (default): walnut brown base, sage green accents, amber glow ===== */
+    --background: 22 36% 15%;
     --foreground: 36 55% 88%;
-    --card: 20 30% 13%;
+    --card: 22 32% 19%;
     --card-foreground: 36 55% 88%;
-    --popover: 20 30% 13%;
+    --popover: 22 32% 19%;
     --popover-foreground: 36 55% 88%;
-    --primary: 28 62% 47%;
-    --primary-foreground: 36 55% 95%;
-    --secondary: 22 20% 22%;
+    --primary: 89 20% 55%;
+    --primary-foreground: 22 36% 12%;
+    --secondary: 22 22% 26%;
     --secondary-foreground: 36 55% 88%;
-    --muted: 22 20% 18%;
-    --muted-foreground: 32 30% 55%;
-    --accent: 30 35% 25%;
+    --muted: 22 22% 22%;
+    --muted-foreground: 32 30% 58%;
+    --accent: 30 35% 29%;
     --accent-foreground: 36 55% 88%;
     --destructive: 6 70% 45%;
     --destructive-foreground: 36 55% 95%;
-    --border: 24 25% 22%;
-    --input: 24 25% 22%;
-    --ring: 28 62% 47%;
+    --border: 24 25% 27%;
+    --input: 24 25% 27%;
+    --ring: 89 20% 55%;
     --radius: 0.5rem;
 
     /* Page background / foreground pivot (stands in for literal black/white) */
-    --black: 38 22 15;
+    --black: 52 34 24;
     --white: 240 221 194;
 
     /* Muted-text shades: tuned per theme for legibility against the bg */
@@ -45,36 +45,37 @@
     --gray-900: 48 34 24;
     --gray-950: 32 20 13;
 
-    /* Accent text shades (coffee / latte / mocha / rosy-caramel), tuned per theme */
-    --purple-300: 224 168 110;
-    --purple-400: 205 139 76;
-    --blue-300: 232 198 140;
-    --blue-400: 214 170 102;
-    --violet-300: 196 140 120;
-    --violet-400: 168 104 84;
+    /* Accent text shades on dark roast: sage (purple-*), amber (blue-*), olive-gold between */
+    --purple-300: 186 203 168;
+    --purple-400: 156 175 136;
+    --blue-300: 252 211 128;
+    --blue-400: 245 158 11;
+    --violet-300: 212 190 128;
+    --violet-400: 196 168 98;
     --fuchsia-300: 224 160 150;
     --fuchsia-400: 204 128 112;
 
-    /* Fixed vivid accent mid-tones: shared across both themes (dots, solid borders, glows) */
-    --purple-50: 250 240 228;
-    --purple-100: 244 224 200;
-    --purple-200: 232 196 160;
-    --purple-500: 181 117 63;
-    --purple-600: 153 94 48;
-    --purple-700: 124 74 38;
-    --purple-800: 95 56 29;
-    --purple-900: 68 39 20;
-    --purple-950: 44 24 12;
+    /* Vivid accent mid-tones on dark roast (dots, solid borders, glows): sage and amber.
+       Light latte re-declares its own caramel values for these below. */
+    --purple-50: 240 245 234;
+    --purple-100: 226 236 214;
+    --purple-200: 204 220 186;
+    --purple-500: 126 154 107;
+    --purple-600: 104 130 88;
+    --purple-700: 84 106 70;
+    --purple-800: 64 82 54;
+    --purple-900: 46 60 38;
+    --purple-950: 30 40 24;
 
-    --blue-50: 251 245 232;
-    --blue-100: 245 233 205;
-    --blue-200: 235 213 165;
-    --blue-500: 201 166 107;
-    --blue-600: 176 139 82;
-    --blue-700: 143 111 62;
-    --blue-800: 109 83 44;
-    --blue-900: 76 56 28;
-    --blue-950: 48 34 16;
+    --blue-50: 255 251 235;
+    --blue-100: 254 243 199;
+    --blue-200: 253 230 138;
+    --blue-500: 245 158 11;
+    --blue-600: 217 119 6;
+    --blue-700: 180 83 9;
+    --blue-800: 146 64 14;
+    --blue-900: 120 53 15;
+    --blue-950: 69 26 3;
 
     --violet-50: 247 237 231;
     --violet-100: 233 211 199;
@@ -149,6 +150,26 @@
     --violet-400: 96 54 42;
     --fuchsia-300: 150 84 72;
     --fuchsia-400: 120 62 52;
+
+    /* Latte keeps its coffee mid-tones (dots, borders, glows) */
+    --purple-50: 250 240 228;
+    --purple-100: 244 224 200;
+    --purple-200: 232 196 160;
+    --purple-500: 181 117 63;
+    --purple-600: 153 94 48;
+    --purple-700: 124 74 38;
+    --purple-800: 95 56 29;
+    --purple-900: 68 39 20;
+    --purple-950: 44 24 12;
+    --blue-50: 251 245 232;
+    --blue-100: 245 233 205;
+    --blue-200: 235 213 165;
+    --blue-500: 201 166 107;
+    --blue-600: 176 139 82;
+    --blue-700: 143 111 62;
+    --blue-800: 109 83 44;
+    --blue-900: 76 56 28;
+    --blue-950: 48 34 16;
 
     /* Hero name: amber with an amber glow on light latte */
     --hero-name-a: 146 64 14;
@@ -414,4 +435,13 @@
 .latte section.section,
 .latte footer {
   border-top-color: rgb(var(--gray-200) / 0.7);
+}
+
+/* Dark roast: amber primary buttons (the "amber glow" of the sage / walnut / amber combo). */
+html:not(.latte) .button-primary {
+  background-color: rgb(245 158 11);
+  color: rgb(42 26 16);
+}
+html:not(.latte) .button-primary:hover {
+  background-color: rgb(251 191 36);
 }
