@@ -275,17 +275,6 @@ export default function Home() {
         },
 
         {
-          id: "volunteer-prompt",
-          date: "Feb 2025 – Apr 2025",
-          title: "Prompt Engineering",
-          subtitle: "Community Dreams Foundation",
-          type: "experience",
-          description: "Volunteer contributor developing and refining AI prompts for ML-driven simulations, improving model reliability by 30%.",
-          location: "Remote",
-          links: [],
-          tags: ["Prompt Engineering", "NLP"],
-        },
-        {
           id: "exp-arrant",
           date: "Apr 2025 – Nov 2025",
           title: "Software Engineer I",
@@ -367,16 +356,6 @@ export default function Home() {
                 { label: "Virtual Clean Rooms", href: "https://clean-room-ten.vercel.app/" },
                 { label: "LifeConnect", href: "https://lifeconnect-74hf.vercel.app/" },
               ]}
-            />
-
-            <ExperienceCard
-              title="Prompt Engineer"
-              company="Community Dreams Foundation"
-              companyLink="#"
-              period="Feb 2025 - Jul 2025"
-              description="Volunteer contributor developing and refining AI prompts for ML-driven simulations, improving model reliability and collaborating on architecture optimization."
-              achievements={[]}
-              image="/images/experience-2.png"
             />
 
             <ExperienceCard

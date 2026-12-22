@@ -107,27 +107,6 @@ export default function Experience() {
 
               <TimelineItem
                 position="right"
-                title="Artificial Intelligence Prompt Engineer"
-                company="Community Dreams Foundation"
-                companyLink="#"
-                location="Remote"
-                period="Feb 2025 - Jul 2025"
-                description="Volunteer contributor developing and refining AI prompts for ML-driven simulations, improving model reliability and collaborating on architecture optimization."
-                achievements={[
-                  "Volunteer contributor developing and refining 100+ AI prompts for ML-driven simulations, improving model reliability by 30%",
-                  "Collaborate on architecture optimization discussions to enhance platform scalability and performance"
-                ]}
-                skills={[
-                  "Prompt Engineering",
-                  "NLP",
-                  "Data Analysis",
-                  "ML Pipeline Optimization"
-                ]}
-                image="/images/experience-2.png"
-              />
-
-              <TimelineItem
-                position="left"
                 title="Artificial Intelligence Research Intern"
                 project="Tokenization Challenges in Multilingual GPT"
                 company="Kakatiya Institute of Technology and Science"
@@ -154,7 +133,7 @@ export default function Experience() {
               />
 
               <TimelineItem
-                position="right"
+                position="left"
                 title="Machine Learning Research Intern"
                 project="Fraud Detection in Automobile Insurance Claims using Machine Learning Algorithms"
                 company="Kakatiya Institute of Technology and Science"
@@ -180,7 +159,7 @@ export default function Experience() {
               />
 
               <TimelineItem
-                position="left"
+                position="right"
                 title="Data Science Intern"
                 company="3 CORTEX Technologies"
                 companyLink="#"
@@ -197,7 +176,7 @@ export default function Experience() {
               />
 
               <TimelineItem
-                position="right"
+                position="left"
                 title="Computer Vision Research Intern"
                 project="A Quantitative Analysis of Basic vs. Deep Learning-based Image Data Augmentation Techniques"
                 company="Kakatiya Institute of Technology and Science"
