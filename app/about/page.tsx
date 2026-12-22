@@ -138,8 +138,8 @@ export default function AboutPage() {
               <div className="flex items-start gap-3">
                 <Award className="mt-1 h-4 w-4 text-purple-300" />
                 <div>
-                  <div className="font-medium text-white">Walmart experience</div>
-                  <div className="text-gray-400">Experience in a large-scale retail and customer-first technology environment helped sharpen my systems thinking, product execution, and delivery mindset.</div>
+                  <div className="font-medium text-white">Walmart Global Tech</div>
+                  <div className="text-gray-400">Full Stack Software Developer since November 2025: Java/Spring Boot and Next.js platforms, multi-agent systems on Google ADK and A2A, and RAG-based MCP servers for enterprise teams.</div>
                 </div>
               </div>
             </div>

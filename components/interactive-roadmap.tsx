@@ -177,7 +177,7 @@ export default function InteractiveRoadmap({ items }: { items: RoadmapItem[] }) 
             {/* Second Row - Last 3 items */}
             <div className="flex items-center justify-center">
               {items.slice(5).map((item, index) => {
-                const shouldShowConnector = index < 2; // Show connector for first 2 of these 3 items
+                const shouldShowConnector = index < items.length - 6; // every item in this row except the last
                 
                 return (
                   <React.Fragment key={item.id}>

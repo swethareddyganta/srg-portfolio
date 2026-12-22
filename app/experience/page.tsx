@@ -34,39 +34,69 @@ export default function Experience() {
             <div className="space-y-12">
               <TimelineItem
                 position="right"
-                title="AI Engineer / Software Engineer"
+                title="Full Stack Software Developer"
+                company="Walmart Global Tech"
+                companyLink="https://tech.walmart.com/"
+                location="Irving, TX (Remote)"
+                period="Nov 2025 – Present"
+                description={`• Replaced a manual Excel process for sending and tracking assessments across 4,500 applications with an end-to-end platform on Java/Spring Boot and Next.js/React/TypeScript, cutting the cycle from 3–4 months to about 2 minutes.
+• Designed and built 40+ production REST APIs with authentication, pagination, filtering, validation and consistent error responses, secured with SSO, JWT validation and Spring Security role-based access; own production incidents.
+• Built a multi-agent platform on Google ADK that coordinates sub-agents over the A2A protocol for Kafka incident root-cause analysis, with Redis-backed SSE streaming of live incident updates.
+• Launched a RAG-based policy-search MCP server using Reciprocal Rank Fusion hybrid search and Redis prompt caching; raised agent payload capacity 16x with a Redis artifact service and a session-scoped deduplication cache.
+• Built engineering-health dashboards for 10,000+ managers (MTTR/MTTD, deployment frequency, coverage) and keep releases at 80%+ test coverage through Maven builds and SonarQube quality gates.`}
+                achievements={[]}
+                skills={[
+                  "Java",
+                  "Spring Boot",
+                  "Spring Security",
+                  "JPA/Hibernate",
+                  "Azure SQL",
+                  "Next.js",
+                  "React",
+                  "TypeScript",
+                  "Google ADK",
+                  "A2A",
+                  "MCP",
+                  "RAG",
+                  "Kafka",
+                  "Redis",
+                  "SSE",
+                  "Grafana",
+                  "Prometheus",
+                  "Kubernetes",
+                  "JUnit",
+                  "Jest",
+                  "pytest",
+                  "SonarQube",
+                ]}
+                image="/images/experience-4.png"
+              />
+
+              <TimelineItem
+                position="left"
+                title="Software Engineer I"
                 company="Arrant Tech"
                 companyLink="#"
                 location="Coppell, TX"
-                period="Apr 2025 - Present"
-                description={`• Building AI-powered enterprise products and internal automation using Next.js, TypeScript, Python, and ML-driven workflows to improve operational efficiency and product usability.
-• Designed and shipped a cleanroom HVAC platform with automated compliance calculations to reduce manual engineering work and improve decision speed.
-• Developed AI agent workflows and RAG-based systems that unify business context, candidate data, and user prompts to accelerate downstream decision-making.
-• Implemented secure authentication and data-access patterns with JWT/OAuth 2.0 and rate limiting to improve application security and reliability.`}
+                period="Apr 2025 – Nov 2025"
+                description={`• Cut manual engineering effort by 30% by automating GMP compliance calculations in a cleanroom HVAC platform built on Next.js/TypeScript with a Django admin backend.
+• Led full-lifecycle delivery of a Workday implementation; designed Azure DevOps CI/CD pipelines that automated environment setup and accelerated the production release.
+• Boosted identity-match accuracy by 65% across 10K+ LinkedIn, GitHub and Instagram profiles with a Python NLP matching engine on a microservices architecture.
+• Lowered campaign processing latency by 40% by integrating RAG pipelines into Workday Extend; JWT/OAuth 2.0 authentication with API rate limiting reduced SQL injection and XSS vulnerabilities by 30%.`}
                 achievements={[]}
                 skills={[
                   "Next.js",
                   "TypeScript",
+                  "Django",
                   "Python",
                   "NLP",
-                  "ML",
-                  "Microservices",
                   "RAG",
-                  "Agentic AI",
+                  "Microservices",
                   "Workday Extend",
-                  "Enterprise Application Development",
-                  "System Architecture",
-                  "Python",
-                  "Flask",
-                  "Java",
-                  "JavaScript",
-                  "PyTorch",
-                  "API Integration",
+                  "Azure DevOps",
+                  "CI/CD",
+                  "JWT",
                   "OAuth 2.0",
-                  "MongoDB",
-                  "Agile Development",
-                  "Jira",
-                  "Software Development Life Cycle"
                 ]}
                 image="/images/experience-1.jpeg"
                 projectLinks={[
@@ -76,29 +106,7 @@ export default function Experience() {
               />
 
               <TimelineItem
-                position="left"
-                title="Software Engineer"
-                company="Walmart"
-                companyLink="#"
-                location="United States"
-                period="Experience"
-                description="Worked in a customer-focused, large-scale retail technology environment, contributing to product-driven engineering, scalable systems, and business-critical workflows that improved operational reliability and user experience."
-                achievements={[
-                  "Built software with a strong focus on customer experience and business value",
-                  "Collaborated across teams in a high-scale environment to deliver reliable digital experiences",
-                  "Strengthened product thinking, systems design, and enterprise engineering execution"
-                ]}
-                skills={[
-                  "Retail Technology",
-                  "Enterprise Software",
-                  "Systems Design",
-                  "Cross-functional Delivery"
-                ]}
-                image="/images/experience-4.png"
-              />
-
-              <TimelineItem
-                position="left"
+                position="right"
                 title="Artificial Intelligence Prompt Engineer"
                 company="Community Dreams Foundation"
                 companyLink="#"
@@ -119,7 +127,7 @@ export default function Experience() {
               />
 
               <TimelineItem
-                position="right"
+                position="left"
                 title="Artificial Intelligence Research Intern"
                 project="Tokenization Challenges in Multilingual GPT"
                 company="Kakatiya Institute of Technology and Science"
@@ -146,7 +154,7 @@ export default function Experience() {
               />
 
               <TimelineItem
-                position="left"
+                position="right"
                 title="Machine Learning Research Intern"
                 project="Fraud Detection in Automobile Insurance Claims using Machine Learning Algorithms"
                 company="Kakatiya Institute of Technology and Science"
@@ -172,7 +180,7 @@ export default function Experience() {
               />
 
               <TimelineItem
-                position="right"
+                position="left"
                 title="Data Science Intern"
                 company="3 CORTEX Technologies"
                 companyLink="#"
@@ -189,7 +197,7 @@ export default function Experience() {
               />
 
               <TimelineItem
-                position="left"
+                position="right"
                 title="Computer Vision Research Intern"
                 project="A Quantitative Analysis of Basic vs. Deep Learning-based Image Data Augmentation Techniques"
                 company="Kakatiya Institute of Technology and Science"
@@ -259,11 +267,11 @@ export default function Experience() {
               link="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/SKZxezskWgmFjRvj9/gabev3vXhuACr48eb_SKZxezskWgmFjRvj9_crtzjBY4Pjs2TsLMm_1751672999802_completion_certificate.pdf"
             />
             <CertificationCard
-              title="Oracle Cloud Certification"
+              title="OCI 2025 Certified Generative AI Professional"
               issuer="Oracle"
               date="2025"
-              description="Validated proficiency with Oracle technologies and cloud fundamentals."
-              skills={["Oracle Cloud", "OCI", "Cloud Fundamentals"]}
+              description="Validated proficiency in generative AI on Oracle Cloud Infrastructure: LLM fundamentals, retrieval-augmented generation, agents and the OCI Generative AI services."
+              skills={["Oracle Cloud", "OCI", "Generative AI", "LLMs", "RAG"]}
               link="https://drive.google.com/file/d/1nc8DIxDm_REAkJoaE8-HL73fL0NRv9ss/view"
             />
             <CertificationCard
@@ -312,7 +320,7 @@ export default function Experience() {
               <Link href="/experience" className="text-sm text-gray-400 hover:text-white transition-colors">
                 Experience
               </Link>
-              <Link href="https://drive.google.com/file/d/1MBG8PCtxF8FQmJgHNiP1yIC1LM-Udopk/view?usp=drivesdk" className="text-sm text-gray-400 hover:text-white transition-colors" target="_blank">
+              <Link href="/files/Swetha_Ganta_Resume.pdf" className="text-sm text-gray-400 hover:text-white transition-colors" target="_blank" rel="noreferrer">
                 Resume
               </Link>
             </div>

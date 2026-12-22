@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import Navbar from "@/components/navbar"
 import ScrollReveal from "@/components/scroll-reveal"
 import CoffeeCupProgress from "@/components/coffee-cup-progress"
+import SocialDock from "@/components/social-dock"
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
@@ -40,7 +41,7 @@ export const metadata = {
     url: "/",
     siteName: "Swetha Reddy Ganta",
     images: [
-      { url: "/images/profile.png", width: 1200, height: 630, alt: "Swetha Reddy Ganta" },
+      { url: "/images/og.jpg", width: 1200, height: 630, alt: "Swetha Reddy Ganta in Times Square, New York" },
     ],
     locale: "en_US",
     type: "website",
@@ -50,7 +51,7 @@ export const metadata = {
     title: "Swetha Reddy Ganta | AI Engineer",
     description:
       "AI Engineer building agentic AI systems, NLP products, and enterprise software with measurable business impact.",
-    images: ["/images/profile.png"],
+    images: ["/images/og.jpg"],
   },
   alternates: {
     canonical: "/",
@@ -78,6 +79,7 @@ export default function RootLayout({
           <CoffeeCupProgress />
           <ScrollReveal />
           <Navbar />
+          <SocialDock />
           {children}
         </ThemeProvider>
       </body>

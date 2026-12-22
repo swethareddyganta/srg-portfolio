@@ -62,7 +62,7 @@ export default function Projects() {
               <Link href="/experience" className="text-sm text-gray-400 hover:text-white transition-colors">
                 Experience
               </Link>
-              <Link href="https://drive.google.com/file/d/1MBG8PCtxF8FQmJgHNiP1yIC1LM-Udopk/view?usp=drivesdk" className="text-sm text-gray-400 hover:text-white transition-colors" target="_blank">
+              <Link href="/files/Swetha_Ganta_Resume.pdf" className="text-sm text-gray-400 hover:text-white transition-colors" target="_blank" rel="noreferrer">
                 Resume
               </Link>
             </div>

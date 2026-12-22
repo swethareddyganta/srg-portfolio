@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation"
 import { useTheme } from "next-themes"
 import { Menu, X, Coffee, Milk } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { RESUME_HREF } from "@/components/social-dock"
 
 function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme()
@@ -78,11 +79,7 @@ export default function Navbar() {
             <NavLink href="/experience" label="Experience" pathname={pathname} onClick={closeMenu} />
             <NavLink href="/technical-expertise" label="Skills" pathname={pathname} onClick={closeMenu} />
             <ThemeToggle />
-            <Link
-              href="https://drive.google.com/file/d/1MBG8PCtxF8FQmJgHNiP1yIC1LM-Udopk/view?usp=drivesdk"
-              className="button-primary"
-              target="_blank"
-            >
+            <Link href={RESUME_HREF} className="button-primary" target="_blank" rel="noreferrer">
               Resume
             </Link>
           </div>
@@ -113,9 +110,10 @@ export default function Navbar() {
           <NavLink href="/technical-expertise" label="Skills" pathname={pathname} onClick={closeMenu} mobile />
           <ThemeToggle className="h-11 px-5 text-sm" />
           <Link
-            href="https://drive.google.com/file/d/1MBG8PCtxF8FQmJgHNiP1yIC1LM-Udopk/view?usp=drivesdk"
+            href={RESUME_HREF}
             className="button-primary px-8 py-3 text-base"
             target="_blank"
+            rel="noreferrer"
             onClick={closeMenu}
           >
             Resume
