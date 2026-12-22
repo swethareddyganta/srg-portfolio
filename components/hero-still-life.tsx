@@ -11,16 +11,19 @@ import { cn } from "@/lib/utils"
 
 const ink = "stroke-white fill-none"
 const stroke = { strokeWidth: 2.6, strokeLinecap: "round", strokeLinejoin: "round" } as const
+// Chess pieces are filled in chess.com green (#81B64C) with the theme ink as outline.
+const pieceBody = "fill-[#81B64C] stroke-white"
+const pieceAccent = "fill-[#6A9A3E] stroke-white"
 // Props sit behind the eye, not in front of it: translucent, with a soft shadow.
 const shadow = "opacity-[0.62] [filter:drop-shadow(0_10px_10px_rgb(var(--gray-950)/0.35))]"
 
 function Pawn({ transform }: { transform: string }) {
   return (
     <g transform={transform}>
-      <circle cx="30" cy="22" r="11" className="fill-black/70 stroke-white" {...stroke} />
-      <path d="M17 41q13-6 26 0l-2 6q-11-4-22 0z" className="fill-purple-500/70 stroke-white" {...stroke} />
-      <path d="M22 47q3 14-4 26h24q-7-12-4-26z" className="fill-black/70 stroke-white" {...stroke} />
-      <path d="M12 79q18-7 36 0l2 11q-20 7-40 0z" className="fill-black/70 stroke-white" {...stroke} />
+      <circle cx="30" cy="22" r="11" className={pieceBody} {...stroke} />
+      <path d="M17 41q13-6 26 0l-2 6q-11-4-22 0z" className={pieceAccent} {...stroke} />
+      <path d="M22 47q3 14-4 26h24q-7-12-4-26z" className={pieceBody} {...stroke} />
+      <path d="M12 79q18-7 36 0l2 11q-20 7-40 0z" className={pieceBody} {...stroke} />
     </g>
   )
 }
@@ -29,11 +32,11 @@ function King({ transform }: { transform: string }) {
   return (
     <g transform={transform}>
       <path d="M35 3v14M28 10h14" className={ink} {...stroke} />
-      <circle cx="35" cy="24" r="6" className="fill-purple-500/70 stroke-white" {...stroke} />
-      <path d="M21 32q14-7 28 0l3 16q-17 8-34 0z" className="fill-black/70 stroke-white" {...stroke} />
-      <path d="M18 53q17-6 34 0l-1 7q-16 5-32 0z" className="fill-purple-500/70 stroke-white" {...stroke} />
-      <path d="M26 61q4 18-7 34h32q-11-16-7-34z" className="fill-black/70 stroke-white" {...stroke} />
-      <path d="M12 100q23-8 46 0l3 12q-26 8-52 0z" className="fill-black/70 stroke-white" {...stroke} />
+      <circle cx="35" cy="24" r="6" className={pieceAccent} {...stroke} />
+      <path d="M21 32q14-7 28 0l3 16q-17 8-34 0z" className={pieceBody} {...stroke} />
+      <path d="M18 53q17-6 34 0l-1 7q-16 5-32 0z" className={pieceAccent} {...stroke} />
+      <path d="M26 61q4 18-7 34h32q-11-16-7-34z" className={pieceBody} {...stroke} />
+      <path d="M12 100q23-8 46 0l3 12q-26 8-52 0z" className={pieceBody} {...stroke} />
     </g>
   )
 }
@@ -45,14 +48,14 @@ function Knight({ transform }: { transform: string }) {
     <g transform={transform}>
       <path
         d="M30 114C30 104 30 92 30 84C24 84 16 84 12 80C6 74 8 62 14 54C20 46 26 40 34 34C36 28 38 22 42 18C46 22 47 26 48 30C64 34 80 46 80 68C80 86 76 100 72 114Z"
-        className="fill-black/70 stroke-white"
+        className={pieceBody}
         {...stroke}
       />
       <path d="M50 36q10 6 6 18q8 8 4 20q8 10 6 24" className={ink} strokeWidth="2" />
       <path d="M14 80l9 1" className={ink} strokeWidth="2" />
       <path d="M13 70q3 0 4 3" className={ink} strokeWidth="2" />
       <ellipse cx="31" cy="53" rx="2.8" ry="2.4" className="fill-white" />
-      <path d="M20 118q30-8 60 0l4 12q-34 8-68 0z" className="fill-black/70 stroke-white" {...stroke} />
+      <path d="M20 118q30-8 60 0l4 12q-34 8-68 0z" className={pieceBody} {...stroke} />
     </g>
   )
 }
@@ -61,13 +64,13 @@ function Queen({ transform }: { transform: string }) {
   // Coronet with pointed cusps and balls, collar, tapered body, base.
   return (
     <g transform={transform}>
-      <circle cx="35" cy="9" r="4" className="fill-purple-500/70 stroke-white" {...stroke} />
-      <path d="M19 36l4-18 7 12 5-16 5 16 7-12 4 18z" className="fill-black/70 stroke-white" {...stroke} />
-      <circle cx="23" cy="18" r="3" className="fill-purple-500/70 stroke-white" strokeWidth="2" />
-      <circle cx="47" cy="18" r="3" className="fill-purple-500/70 stroke-white" strokeWidth="2" />
-      <path d="M18 40q17-6 34 0l-1 6q-16 5-32 0z" className="fill-purple-500/70 stroke-white" {...stroke} />
-      <path d="M26 46q4 20-7 42h32q-11-22-7-42z" className="fill-black/70 stroke-white" {...stroke} />
-      <path d="M12 92q23-8 46 0l3 12q-26 8-52 0z" className="fill-black/70 stroke-white" {...stroke} />
+      <circle cx="35" cy="9" r="4" className={pieceAccent} {...stroke} />
+      <path d="M19 36l4-18 7 12 5-16 5 16 7-12 4 18z" className={pieceBody} {...stroke} />
+      <circle cx="23" cy="18" r="3" className={pieceAccent} strokeWidth="2" />
+      <circle cx="47" cy="18" r="3" className={pieceAccent} strokeWidth="2" />
+      <path d="M18 40q17-6 34 0l-1 6q-16 5-32 0z" className={pieceAccent} {...stroke} />
+      <path d="M26 46q4 20-7 42h32q-11-22-7-42z" className={pieceBody} {...stroke} />
+      <path d="M12 92q23-8 46 0l3 12q-26 8-52 0z" className={pieceBody} {...stroke} />
     </g>
   )
 }

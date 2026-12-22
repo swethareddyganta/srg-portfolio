@@ -100,12 +100,12 @@
     --neon-a: 0.2;
     --neon-b: 0.1;
 
-    /* Hero name: sage green on dark roast (gradient stops + glow colour/alpha) */
-    --hero-name-a: 216 228 198;
-    --hero-name-b: 168 190 148;
-    --hero-name-c: 198 214 178;
-    --hero-glow: 156 175 136;
-    --hero-glow-a: 0.4;
+    /* Hero name on dark roast: chess.com green #81B64C (129 182 76), lifted slightly at the start */
+    --hero-name-a: 158 206 108;
+    --hero-name-b: 129 182 76;
+    --hero-name-c: 129 182 76;
+    --hero-glow: 129 182 76;
+    --hero-glow-a: 0.45;
   }
 
   .latte {

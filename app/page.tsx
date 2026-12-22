@@ -164,7 +164,7 @@ export default function Home() {
                 <span className="hero-name block mt-2 font-serif italic">Swetha Reddy Ganta</span>
               </h1>
               <p className="subheadline mb-6 md:mb-8 max-w-xl">
-                My life runs on three C&apos;s — <strong className="font-medium text-white">chess</strong> to think,{" "}
+                My life runs on three C&apos;s - <strong className="font-medium text-white">chess</strong> to think,{" "}
                 <strong className="font-medium text-white">code</strong> to build, and{" "}
                 <strong className="font-medium text-white">coffee</strong> to keep both going.
               </p>
