@@ -1,11 +1,12 @@
 import Link from "next/link"
 import Image from "next/image"
-import { ArrowRight, MapPin } from "lucide-react"
-import ProjectCard from "@/components/project-card"
+import { ArrowRight, Mail, MapPin } from "lucide-react"
+import IconicProjectCarousel from "@/components/iconic-project-carousel"
 import { RESUME_HREF, SocialRow } from "@/components/social-dock"
 import type { TimelineItem } from "@/components/roadmap-timeline"
 import InteractiveRoadmap from "@/components/interactive-roadmap"
 import EducationCard from "@/components/education-card"
+import { HelloLoop } from "@/components/hello-loop"
 
 import type { ReactNode } from "react"
 
@@ -141,9 +142,9 @@ function SkillCard({ category, skills }: SkillCardProps) {
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black text-white neon-scope">
+    <main className="min-h-screen text-white neon-scope">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex flex-col justify-center grid-pattern pb-16 md:pb-20">
+      <section className="relative min-h-screen flex flex-col justify-center pb-16 md:pb-20">
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute w-[800px] h-[800px] rounded-full bg-purple-600/10 blur-[120px] top-[10%] left-[50%] transform -translate-x-1/2"></div>
           <div className="absolute w-[600px] h-[600px] rounded-full bg-blue-600/10 blur-[100px] top-[40%] left-[30%]"></div>
@@ -151,24 +152,48 @@ export default function Home() {
         <div className="container-xl relative z-10 pt-14">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
             <div className="self-center">
-              <h1 className="headline mb-4">
-                <span className="text-4xl md:text-5xl lg:text-6xl">
-                  <span className="text-3xl md:text-4xl font-medium mt-2 block"> Hi there!</span>{" "}
-                  <span className="gradient-text">I'm Swetha Reddy Ganta.</span>
+              <span className="inline-flex items-center rounded-full border border-purple-500/40 bg-purple-500/10 px-3 py-1 text-xs font-medium uppercase tracking-[0.22em] text-purple-300">
+                AI engineer • research builder
+              </span>
+              <h1 className="headline mt-6 mb-4">
+                <span className="block text-3xl md:text-4xl lg:text-5xl font-medium text-white/90">
+                  <HelloLoop />
                 </span>
-                <br />
-                <span className="text-3xl md:text-4xl font-medium mt-1 block">AI Software Engineer, based in the United States</span>
+                <span className="block text-3xl md:text-4xl lg:text-5xl font-medium text-white/90">I&apos;m</span>
+                <span className="gradient-text block mt-2">Swetha Reddy Ganta</span>
               </h1>
               <p className="subheadline mb-6 md:mb-8 max-w-xl">
-                Builder of bots, breaker of limits - I make AI apps that plan your day, chat like a pro, and scale like an enterprise.
+                I build AI systems, agentic workflows, and enterprise software that turn research into product impact - from NLP and ML pipelines to production-ready decision tools.
               </p>
-              
+              <div className="flex flex-wrap items-center gap-4">
+                <Link href="/projects" className="button-primary inline-flex items-center gap-2">
+                  Explore projects
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link href="mailto:swethaganta0408@gmail.com" className="button-secondary inline-flex items-center gap-2">
+                  <Mail className="h-4 w-4" />
+                  Connect
+                </Link>
+              </div>
+              <div className="mt-8 grid grid-cols-3 gap-4 max-w-lg">
+                <div className="rounded-2xl border border-gray-800 bg-white/5 p-4">
+                  <div className="text-2xl font-semibold text-white">3+ </div>
+                  <div className="text-xs uppercase tracking-[0.18em] text-gray-400">years</div>
+                </div>
+                <div className="rounded-2xl border border-gray-800 bg-white/5 p-4">
+                  <div className="text-2xl font-semibold text-white">15+</div>
+                  <div className="text-xs uppercase tracking-[0.18em] text-gray-400">projects</div>
+                </div>
+                <div className="rounded-2xl border border-gray-800 bg-white/5 p-4">
+                  <div className="text-2xl font-semibold text-white">8+</div>
+                  <div className="text-xs uppercase tracking-[0.18em] text-gray-400">domains</div>
+                </div>
+              </div>
             </div>
             <div className="relative lg:justify-self-center">
-              {/* Aura behind */}
               <div className="pointer-events-none absolute -inset-10 rounded-full bg-gradient-to-br from-purple-500/25 via-fuchsia-500/20 to-blue-500/25 blur-3xl"></div>
               <figure className="relative mx-auto w-64 sm:w-72 lg:w-80">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_0_40px_rgba(147,51,234,0.3)]">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 shadow-[0_0_40px_rgba(181,117,63,0.25)]">
                   <Image
                     src="/images/profile.jpg"
                     alt="Swetha Reddy Ganta smiling in Times Square, New York, at night"
@@ -190,7 +215,39 @@ export default function Home() {
         </div>
       </section>
 
-      
+      <section className="section border-t border-gray-800">
+        <div className="container-xl">
+          <div className="text-center mb-12">
+            <div className="inline-block text-sm font-medium text-purple-400 mb-4 px-3 py-1 bg-purple-400/10 rounded-full">
+              What I build
+            </div>
+            <h2 className="headline">AI products with clarity, speed, and business value.</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="card p-6">
+              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-purple-500/15 text-purple-300">01</div>
+              <h3 className="text-xl font-medium mb-3">AI Applications</h3>
+              <p className="text-gray-400 text-sm">
+                Conversational interfaces, smart assistants, and purpose-built tools that turn complex workflows into everyday actions.
+              </p>
+            </div>
+            <div className="card p-6">
+              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500/15 text-blue-300">02</div>
+              <h3 className="text-xl font-medium mb-3">Enterprise Automation</h3>
+              <p className="text-gray-400 text-sm">
+                Secure integrations, workflow automation, and data-rich systems that reduce manual effort while keeping operations scalable.
+              </p>
+            </div>
+            <div className="card p-6">
+              <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-violet-500/15 text-violet-300">03</div>
+              <h3 className="text-xl font-medium mb-3">Research to Product</h3>
+              <p className="text-gray-400 text-sm">
+                Translating ML experiments, NLP research, and experimentation into real products with measurable performance and user trust.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Interactive Roadmap Section */}
       <InteractiveRoadmap items={([
@@ -312,7 +369,7 @@ export default function Home() {
       
 
       {/* Experience Section */}
-      <section id="experience" className="section bg-black border-t border-gray-800">
+      <section id="experience" className="section border-t border-gray-800">
         <div className="container-xl">
           <div className="text-center mb-16">
             <div className="inline-block text-sm font-medium text-purple-400 mb-4 px-3 py-1 bg-purple-400/10 rounded-full">
@@ -386,99 +443,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Projects Section (moved below Experience) */}
-      <section id="projects" className="section bg-black border-t border-gray-800">
-        <div className="container-xl">
-          <div className="text-center mb-16">
-            <div className="inline-block text-sm font-medium text-purple-400 mb-4 px-3 py-1 bg-purple-400/10 rounded-full">
-              Projects
-            </div>
-            <h2 className="headline">Featured Work</h2>
-            <p className="subheadline mx-auto">Innovative AI solutions I've developed</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <ProjectCard
-              title="PR Council: multi-agent code review as an MCP server"
-              subtitle="Five specialist reviewers read a pull request in parallel; a lead reviewer verifies every finding against the repository."
-              description="Parallel specialist reviewers with read-only repository tools, a verifying lead reviewer, a live council board, a remote MCP server for coding agents, and an eval harness against a single-agent baseline."
-              image="/images/pr-council.png"
-              tags={["Multi-agent", "MCP", "Groq", "Next.js"]}
-              githubLink="https://github.com/swethareddyganta/pr-council"
-              appLink="https://pr-council.vercel.app"
-            />
-            <ProjectCard
-              title="Dossier: multi-agent research with claim-level citation audit"
-              subtitle="A planner, parallel researchers with web search, auditors that re-check every claim against its source, and a writer."
-              description="Every claim needs a verbatim quote and URL; auditors re-open each source and grade the claims; the writer only gets what survived. Live streaming investigation, MCP tools, LLM-as-judge evals."
-              image="/images/dossier.png"
-              tags={["Multi-agent", "MCP", "Web search", "Groq"]}
-              githubLink="https://github.com/swethareddyganta/dossier"
-              appLink="https://dossier-research.vercel.app"
-            />
-            <ProjectCard
-              title="PlanLingo : AI-powered productivity platform"
-              subtitle="Duolingo taught you to speak languages. PlanLingo teaches you to speak productivity."
-              description="Transforms vague daily intentions into optimized schedules with reminders, rich visualizations, and weekly reports."
-              image="/images/Planlingo_app.png"
-              tags={["Next.js", "Vite", "FastAPI", "Python", "GroqAPI", "AI"]}
-              githubLink="https://github.com/swethareddyganta/PlanLingo"
-              appLink="https://planlingo.swethareddyganta.com"
-            />
-            <ProjectCard
-              title="LLM RedHat Toolkit"
-              subtitle="Enterprise-Grade LLM Deployment Platform"
-              description="Built an LLM-based interactive platform integrating LangChain with enterprise data sources and custom RAG pipelines. Deployed LLM inference with Streamlit UI and Docker containers for scalable and modular access to fine-tuned models."
-              image="/images/project-5.png"
-              tags={["Large Language Models", "LangChain", "Streamlit", "Docker", "Model Inference", "RAG"]}
-              githubLink="https://github.com/swethareddyganta/LLM_Redhat_Toolkit"
-            />
-            <ProjectCard
-              title="Intelli-Chat"
-              subtitle="AI-Powered Conversational System"
-              description="Architected scalable chatbot system processing 60,000+ documents with hybrid retrieval-augmented generation approach."
-              image="/images/project-1.png"
-              tags={["NLP", "LLMs", "OpenAI API"]}
-              githubLink="https://github.com/swethareddyganta/intelli-chat"
-            />
-            <ProjectCard
-              title="Tokenization Challenges in Multilingual GPT"
-              subtitle="NLP Research & Implementation"
-              description="Researched and implemented optimized tokenization for multilingual language models, improving efficiency by 60% for non-English languages."
-              image="/images/project-2.png"
-              tags={["NLP", "Multilingual", "GPT"]}
-              githubLink="https://github.com/swethareddyganta/teluguGPT"
-              paperLink="http://proceeding.conferenceworld.in/ICIIRS-2023/10.pdf"
-            />
-            <ProjectCard
-              title="Multi-Language Translation System"
-              subtitle="Neural Machine Translation"
-              description="Built production-ready neural translation system supporting 5+ language pairs with 85% BLEU score using sequence-to-sequence architecture."
-              image="/images/project-3.png"
-              tags={["Seq2Seq", "LSTM", "Attention Mechanism"]}
-              githubLink="https://github.com/swethareddyganta/Language-Translation"
-            />
-            <ProjectCard
-              title="Meme Persuasion Detection"
-              subtitle="Multimodal Content Analysis"
-              description="Developed multimodal classification system for detecting persuasion techniques in internet memes with 78% accuracy using BERT and ResNet-50."
-              image="/images/project-4.png"
-              tags={["Multimodal ML", "Computer Vision", "NLP"]}
-              githubLink="https://github.com/swethareddyganta/MemePersuasionDetection"
-            />
-          </div>
-          <div className="text-center mt-12">
-            <Link href="/projects" className="button-secondary inline-flex items-center">
-              View all projects
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <IconicProjectCarousel />
 
       
 
       {/* Education Section */}
-      <section id="education" className="section bg-black border-t border-gray-800">
+      <section id="education" className="section border-t border-gray-800">
         <div className="container-xl">
           <div className="text-center mb-16">
             <div className="inline-block text-sm font-medium text-purple-400 mb-4 px-3 py-1 bg-purple-400/10 rounded-full">
@@ -511,7 +481,7 @@ export default function Home() {
       </section>
 
       {/* Skills Section */}
-      <section id="skills" className="section bg-black border-t border-gray-800">
+      <section id="skills" className="section border-t border-gray-800">
         <div className="container-xl">
           <div className="text-center mb-16">
             <div className="inline-block text-sm font-medium text-purple-400 mb-4 px-3 py-1 bg-purple-400/10 rounded-full">
@@ -558,7 +528,7 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 bg-black border-t border-gray-800">
+      <footer className="py-12 border-t border-gray-800">
         <div className="container-xl">
           <div className="flex flex-col items-center">
             <div className="mb-6">

@@ -89,7 +89,7 @@ export default function InteractiveRoadmap({ items }: { items: RoadmapItem[] }) 
   );
 
   return (
-    <section className="section bg-black border-t border-gray-800">
+    <section className="section border-t border-gray-800">
       <div className="container-xl">
         <div className="text-center mb-10">
           <div className="inline-block text-sm font-medium text-purple-400 mb-3 px-3 py-1 bg-purple-400/10 rounded-full">
@@ -143,7 +143,7 @@ export default function InteractiveRoadmap({ items }: { items: RoadmapItem[] }) 
                       {/* Popover */}
                       {activeItem === item.id && item.links && item.status !== "cancelled" && (
                         <div
-                          className="absolute top-full mt-4 left-1/2 -translate-x-1/2 bg-gray-900 border border-gray-700 rounded-lg p-4 shadow-xl z-20 min-w-60 max-w-80"
+                          className="absolute top-full mt-4 left-1/2 -translate-x-1/2 bg-card border border-gray-800 rounded-lg p-4 shadow-xl z-20 min-w-60 max-w-80"
                           onMouseEnter={() => handleMouseEnter(item.id)}
                           onMouseLeave={handleMouseLeave}
                         >
@@ -161,7 +161,7 @@ export default function InteractiveRoadmap({ items }: { items: RoadmapItem[] }) 
                               </Link>
                             ))}
                           </div>
-                          <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-b-4 border-transparent border-b-gray-900" />
+                          <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-b-4 border-transparent border-b-card" />
                         </div>
                       )}
                     </div>
@@ -177,7 +177,7 @@ export default function InteractiveRoadmap({ items }: { items: RoadmapItem[] }) 
             {/* Second Row - Last 3 items */}
             <div className="flex items-center justify-center">
               {items.slice(5).map((item, index) => {
-                const shouldShowConnector = index < 2; // Show connector for first 2 of these 3 items
+                const shouldShowConnector = index < items.length - 6; // every item in this row except the last
                 
                 return (
                   <React.Fragment key={item.id}>
@@ -207,7 +207,7 @@ export default function InteractiveRoadmap({ items }: { items: RoadmapItem[] }) 
                       {/* Popover */}
                       {activeItem === item.id && item.links && item.status !== "cancelled" && (
                         <div
-                          className="absolute top-full mt-4 left-1/2 -translate-x-1/2 bg-gray-900 border border-gray-700 rounded-lg p-4 shadow-xl z-20 min-w-60 max-w-80"
+                          className="absolute top-full mt-4 left-1/2 -translate-x-1/2 bg-card border border-gray-800 rounded-lg p-4 shadow-xl z-20 min-w-60 max-w-80"
                           onMouseEnter={() => handleMouseEnter(item.id)}
                           onMouseLeave={handleMouseLeave}
                         >
@@ -225,7 +225,7 @@ export default function InteractiveRoadmap({ items }: { items: RoadmapItem[] }) 
                               </Link>
                             ))}
                           </div>
-                          <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-b-4 border-transparent border-b-gray-900" />
+                          <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-b-4 border-transparent border-b-card" />
                         </div>
                       )}
                     </div>
@@ -268,7 +268,7 @@ export default function InteractiveRoadmap({ items }: { items: RoadmapItem[] }) 
                   {/* Popover - Mobile */}
                   {activeItem === item.id && item.links && item.status !== "cancelled" && (
                     <div
-                      className="absolute top-full mt-4 left-1/2 -translate-x-1/2 bg-gray-900 border border-gray-700 rounded-lg p-4 shadow-xl z-20 min-w-60 max-w-80"
+                      className="absolute top-full mt-4 left-1/2 -translate-x-1/2 bg-card border border-gray-800 rounded-lg p-4 shadow-xl z-20 min-w-60 max-w-80"
                       onMouseEnter={() => handleMouseEnter(item.id)}
                       onMouseLeave={handleMouseLeave}
                     >
@@ -286,7 +286,7 @@ export default function InteractiveRoadmap({ items }: { items: RoadmapItem[] }) 
                           </Link>
                         ))}
                       </div>
-                      <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-b-4 border-transparent border-b-gray-900" />
+                      <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-b-4 border-transparent border-b-card" />
                     </div>
                   )}
                 </div>

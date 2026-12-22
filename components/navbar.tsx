@@ -3,9 +3,34 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu, X } from "lucide-react"
+import { useTheme } from "next-themes"
+import { Menu, X, Coffee, Milk } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { RESUME_HREF } from "@/components/social-dock"
+
+function ThemeToggle({ className }: { className?: string }) {
+  const { resolvedTheme, setTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => setMounted(true), [])
+
+  const isLatte = mounted && resolvedTheme === "latte"
+
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(isLatte ? "roast" : "latte")}
+      aria-label={`Switch to ${isLatte ? "dark roast" : "light latte"} theme`}
+      className={cn(
+        "inline-flex items-center gap-2 h-9 px-3.5 rounded-full border border-gray-800 text-xs font-medium text-white/90 hover:text-white hover:border-gray-700 transition-colors",
+        className,
+      )}
+    >
+      {isLatte ? <Milk className="h-4 w-4" /> : <Coffee className="h-4 w-4" />}
+      <span>{isLatte ? "Light latte" : "Dark roast"}</span>
+    </button>
+  )
+}
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
@@ -49,8 +74,11 @@ export default function Navbar() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
+            <NavLink href="/about" label="About" pathname={pathname} onClick={closeMenu} />
             <NavLink href="/projects" label="Projects" pathname={pathname} onClick={closeMenu} />
             <NavLink href="/experience" label="Experience" pathname={pathname} onClick={closeMenu} />
+            <NavLink href="/technical-expertise" label="Skills" pathname={pathname} onClick={closeMenu} />
+            <ThemeToggle />
             <Link href={RESUME_HREF} className="button-primary" target="_blank" rel="noreferrer">
               Resume
             </Link>
@@ -76,8 +104,11 @@ export default function Navbar() {
         )}
       >
         <div className="flex flex-col items-center justify-center h-full space-y-8 p-4">
+          <NavLink href="/about" label="About" pathname={pathname} onClick={closeMenu} mobile />
           <NavLink href="/projects" label="Projects" pathname={pathname} onClick={closeMenu} mobile />
           <NavLink href="/experience" label="Experience" pathname={pathname} onClick={closeMenu} mobile />
+          <NavLink href="/technical-expertise" label="Skills" pathname={pathname} onClick={closeMenu} mobile />
+          <ThemeToggle className="h-11 px-5 text-sm" />
           <Link
             href={RESUME_HREF}
             className="button-primary px-8 py-3 text-base"

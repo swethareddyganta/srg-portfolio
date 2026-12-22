@@ -1,5 +1,34 @@
 import type { Config } from "tailwindcss"
 
+type OpacityHelperOptions = {
+  opacityValue?: string
+}
+
+/**
+ * Lets a CSS variable storing space-separated "r g b" channels work with
+ * Tailwind's color-opacity modifiers (e.g. bg-black/50), and stay reactive
+ * to the roast/latte theme class on <html>.
+ */
+function withOpacity(variable: string) {
+  return ({ opacityValue }: OpacityHelperOptions) => {
+    if (opacityValue !== undefined) {
+      return `rgb(var(${variable}) / ${opacityValue})`
+    }
+    return `rgb(var(${variable}))`
+  }
+}
+
+function shadeScale(name: string, reactiveShades: number[], fixedShades: number[]) {
+  const scale: Record<string, ReturnType<typeof withOpacity>> = {}
+  for (const shade of reactiveShades) {
+    scale[shade] = withOpacity(`--${name}-${shade}`)
+  }
+  for (const shade of fixedShades) {
+    scale[shade] = withOpacity(`--${name}-${shade}`)
+  }
+  return scale
+}
+
 const config = {
   darkMode: ["class"],
   content: [
@@ -22,6 +51,7 @@ const config = {
       fontFamily: {
         sans: ["var(--font-sans)"],
         serif: ["var(--font-serif)"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -57,7 +87,21 @@ const config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-      },
+
+        // Coffee palette: these alias Tailwind's own color names so every
+        // existing bg-black / text-white / bg-purple-500 / etc className in
+        // the codebase repaints as coffee tones, and flips with the
+        // roast/latte theme, without touching each component.
+        // Tailwind's own Config type predates function-valued (opacity
+        // aware) colors, so this block is cast past that type gap below.
+        black: withOpacity("--black"),
+        white: withOpacity("--white"),
+        gray: shadeScale("gray", [300, 400, 500], [50, 100, 200, 600, 700, 800, 900, 950]),
+        purple: shadeScale("purple", [300, 400], [50, 100, 200, 500, 600, 700, 800, 900, 950]),
+        violet: shadeScale("violet", [300, 400], [50, 100, 200, 500, 600, 700, 800, 900, 950]),
+        blue: shadeScale("blue", [300, 400], [50, 100, 200, 500, 600, 700, 800, 900, 950]),
+        fuchsia: shadeScale("fuchsia", [300, 400], [50, 100, 200, 500, 600, 700, 800, 900, 950]),
+      } as unknown as Record<string, string | Record<string, string>>,
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
@@ -83,4 +127,3 @@ const config = {
 } satisfies Config
 
 export default config
-
