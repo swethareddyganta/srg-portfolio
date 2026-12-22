@@ -381,8 +381,11 @@
     to { stroke-dashoffset: -1000; }
   }
   .path-anim {
-    stroke-dasharray: 8 8;
-    animation: dash 18s linear infinite;
+    stroke-dasharray: 10 10;
+    animation: dash 40s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .path-anim { animation: none; }
   }
 
   /* Liquid card aesthetics */

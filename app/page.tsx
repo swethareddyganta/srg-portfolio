@@ -385,7 +385,7 @@ export default function Home() {
               companyLink="https://tech.walmart.com/"
               period="Nov 2025 – Present"
               description="Building an end-to-end assessment platform on Java/Spring Boot and Next.js/React/TypeScript that replaced a manual Excel process across 4,500 applications, cutting a 3–4 month cycle to about 2 minutes, alongside agentic AI tooling on Google ADK and A2A and a RAG-based MCP server for policy search."
-              image="/images/experience-4.png"
+              image="/images/walmart-global-tech.svg"
               achievements={[
                 "Designed and built 40+ production REST APIs with authentication, pagination, filtering, validation and consistent errors, secured with SSO, JWT validation and Spring Security role-based access.",
                 "Built bulk assessment sending, custom templates, a status dashboard, a review queue and an automated notification and escalation service on Spring @Scheduled with SMTP fallback.",

@@ -69,7 +69,7 @@ export default function Experience() {
                   "pytest",
                   "SonarQube",
                 ]}
-                image="/images/experience-4.png"
+                image="/images/walmart-global-tech.svg"
               />
 
               <TimelineItem
