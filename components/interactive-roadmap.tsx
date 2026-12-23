@@ -164,7 +164,8 @@ export default function InteractiveRoadmap({ items }: { items: RoadmapItem[] }) 
             <svg aria-hidden className="pointer-events-none absolute inset-0 z-0" width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
               <path d={`${road} ${tail}`} fill="none" className="stroke-gray-800" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" />
               <path d={`${road} ${tail}`} fill="none" className="stroke-gray-700/70" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" />
-              <path d={road} fill="none" className="stroke-white/60 path-anim" strokeWidth="2" strokeLinecap="round" />
+              {/* Centre line stays cream in both themes (the ink flips to espresso on latte) */}
+              <path d={road} fill="none" className="stroke-gray-100/75 path-anim" strokeWidth="2" strokeLinecap="round" />
               {head.length === 3 && (
                 <polygon points={head.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ")} className="fill-gray-800 stroke-gray-800" strokeWidth="6" strokeLinejoin="round" />
               )}

@@ -74,7 +74,6 @@ export default function Navbar() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
-            <NavLink href="/about" label="About" pathname={pathname} onClick={closeMenu} />
             <NavLink href="/projects" label="Projects" pathname={pathname} onClick={closeMenu} />
             <NavLink href="/experience" label="Experience" pathname={pathname} onClick={closeMenu} />
             <NavLink href="/technical-expertise" label="Skills" pathname={pathname} onClick={closeMenu} />
@@ -104,7 +103,6 @@ export default function Navbar() {
         )}
       >
         <div className="flex flex-col items-center justify-center h-full space-y-8 p-4">
-          <NavLink href="/about" label="About" pathname={pathname} onClick={closeMenu} mobile />
           <NavLink href="/projects" label="Projects" pathname={pathname} onClick={closeMenu} mobile />
           <NavLink href="/experience" label="Experience" pathname={pathname} onClick={closeMenu} mobile />
           <NavLink href="/technical-expertise" label="Skills" pathname={pathname} onClick={closeMenu} mobile />

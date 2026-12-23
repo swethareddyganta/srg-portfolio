@@ -290,9 +290,6 @@ export default function Experience() {
               </Link>
             </div>
             <div className="flex space-x-8 mb-6">
-              <Link href="/about" className="text-sm text-gray-400 hover:text-white transition-colors">
-                About
-              </Link>
               <Link href="/projects" className="text-sm text-gray-400 hover:text-white transition-colors">
                 Projects
               </Link>
