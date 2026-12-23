@@ -9,6 +9,9 @@ import CoffeeCupProgress from "@/components/coffee-cup-progress"
 import SocialDock from "@/components/social-dock"
 import DevBadge, { IS_DEV_SITE } from "@/components/dev-badge"
 import ChessboardBackdrop from "@/components/chessboard-backdrop"
+import { ReadingModeProvider } from "@/components/reading-mode"
+import { GameProvider } from "@/components/game-context"
+import CommandPalette from "@/components/command-palette"
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
@@ -78,14 +81,19 @@ export default function RootLayout({
           enableColorScheme={false}
           disableTransitionOnChange
         >
-          {/* Page backdrop: theme background + faint chessboard with drifting pieces */}
-          <ChessboardBackdrop />
-          <CoffeeCupProgress />
-          <ScrollReveal />
-          <Navbar />
-          <SocialDock />
-          <DevBadge />
-          {children}
+          <ReadingModeProvider>
+            <GameProvider>
+              {/* Page backdrop: theme background + faint chessboard with drifting pieces */}
+              <ChessboardBackdrop />
+              <CoffeeCupProgress />
+              <ScrollReveal />
+              <Navbar />
+              <SocialDock />
+              <DevBadge />
+              <CommandPalette />
+              {children}
+            </GameProvider>
+          </ReadingModeProvider>
         </ThemeProvider>
       </body>
     </html>

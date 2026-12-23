@@ -7,6 +7,8 @@ import { useTheme } from "next-themes"
 import { Menu, X, Coffee, Milk } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { RESUME_HREF } from "@/components/social-dock"
+import { ReadingModeToggle } from "@/components/reading-mode"
+import { PaletteButton } from "@/components/command-palette"
 
 function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme()
@@ -77,7 +79,9 @@ export default function Navbar() {
             <NavLink href="/projects" label="Projects" pathname={pathname} onClick={closeMenu} />
             <NavLink href="/experience" label="Experience" pathname={pathname} onClick={closeMenu} />
             <NavLink href="/technical-expertise" label="Skills" pathname={pathname} onClick={closeMenu} />
+            <ReadingModeToggle />
             <ThemeToggle />
+            <PaletteButton className="inline-flex h-9 items-center rounded-full border border-gray-800 px-3 text-white/80 transition-colors hover:border-gray-700 hover:text-white" />
             <Link href={RESUME_HREF} className="button-primary" target="_blank" rel="noreferrer">
               Resume
             </Link>
@@ -106,6 +110,7 @@ export default function Navbar() {
           <NavLink href="/projects" label="Projects" pathname={pathname} onClick={closeMenu} mobile />
           <NavLink href="/experience" label="Experience" pathname={pathname} onClick={closeMenu} mobile />
           <NavLink href="/technical-expertise" label="Skills" pathname={pathname} onClick={closeMenu} mobile />
+          <ReadingModeToggle className="h-11 px-5 text-sm" />
           <ThemeToggle className="h-11 px-5 text-sm" />
           <Link
             href={RESUME_HREF}

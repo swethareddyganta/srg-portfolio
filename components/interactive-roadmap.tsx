@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { Briefcase, Code, ExternalLink, GraduationCap, X } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { useGame } from "@/components/game-context"
 
 type RoadmapItem = {
   id: string
@@ -35,6 +36,7 @@ export default function InteractiveRoadmap({ items }: { items: RoadmapItem[] }) 
   const [width, setWidth] = useState(0)
   const [active, setActive] = useState<string | null>(null)
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const game = useGame() // the board above follows whichever stop is hovered
 
   useLayoutEffect(() => {
     const board = boardRef.current
@@ -195,9 +197,15 @@ export default function InteractiveRoadmap({ items }: { items: RoadmapItem[] }) 
                 {/* Stop: solid page-colour disc so the road does not show through, tinted ring on top */}
                 <div
                   className="h-full w-full rounded-full bg-black"
-                  onMouseEnter={() => show(item.id)}
+                  onMouseEnter={() => {
+                    show(item.id)
+                    game.setChapter(i)
+                  }}
                   onMouseLeave={hide}
-                  onClick={() => setActive(active === item.id ? null : item.id)}
+                  onClick={() => {
+                    setActive(active === item.id ? null : item.id)
+                    game.setChapter(i)
+                  }}
                 >
                   <div
                     className={cn(
